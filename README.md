@@ -2,6 +2,8 @@
 <h1>Selenium UI</h1>
 
 Fancy UI components based on [imputnet/helium-prism](https://github.com/imputnet/helium-prism) for React.
+
+[GitHub](https://github.com/aerialascent/selenium-ui) &bull; [npm](https://www.npmjs.com/package/selenium-ui)
 </div>
 
 ## Getting Started
