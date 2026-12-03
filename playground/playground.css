@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "selenium-ui/styles.css";
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,303 @@
+@layer theme {
+  :root {
+    --selenium-foreground: #0d1c64;
+    --selenium-background: #fbfcff;
+    --selenium-accent: #3450d1;
+
+    --selenium-danger: #d6334a;
+    --selenium-success: #218358;
+    --selenium-warning: #ab6400;
+
+    --sl-mode-secondary-mix: 74%;
+    --sl-mode-tertiary-mix: 58%;
+    --sl-mode-elevated-accent: 100%;
+    --sl-mode-tooltip-accent: 8%;
+    --sl-mode-shadow-accent: 50%;
+    --sl-mode-shadow-alpha: 50%;
+    --sl-mode-gradient-start-accent: 4%;
+    --sl-mode-gradient-end-accent: 40%;
+    --sl-mode-intro-start-mix: 30%;
+    --sl-mode-intro-end-mix: 0%;
+
+    --sl-glass-filter: blur(12px) saturate(110%);
+
+    --sl-shimmer-alpha: 0.35;
+    --sl-shimmer-grain-alpha: 0.15;
+    --sl-shimmer-grain-luminance: 220;
+    --sl-shimmer-grain-contrast: 34;
+    --sl-shimmer-grain-saturation: 8;
+    --sl-shimmer-intro-alpha: 0.6;
+    --sl-shimmer-speed-up-shine-boost: 0.3;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --selenium-foreground: #e3e6f2;
+      --selenium-background: #0e1123;
+
+      --selenium-danger: #ff6369;
+      --selenium-success: #4cc38a;
+      --selenium-warning: #ffb224;
+
+      --sl-mode-secondary-mix: 62%;
+      --sl-mode-tertiary-mix: 48%;
+      --sl-mode-elevated-accent: 30%;
+      --sl-mode-tooltip-accent: 30%;
+      --sl-mode-shadow-accent: 30%;
+      --sl-mode-shadow-alpha: 40%;
+      --sl-mode-gradient-start-accent: 8%;
+      --sl-mode-gradient-end-accent: 50%;
+      --sl-mode-intro-start-mix: 0%;
+      --sl-mode-intro-end-mix: 100%;
+
+      --sl-glass-filter: blur(12px);
+
+      --sl-shimmer-alpha: 0.7;
+      --sl-shimmer-grain-alpha: 0.15;
+      --sl-shimmer-grain-luminance: 144;
+      --sl-shimmer-grain-contrast: 64;
+      --sl-shimmer-grain-saturation: 32;
+      --sl-shimmer-intro-alpha: 1;
+      --sl-shimmer-speed-up-shine-boost: 0.15;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --selenium-foreground: #e3e6f2;
+    --selenium-background: #0e1123;
+
+    --selenium-danger: #ff6369;
+    --selenium-success: #4cc38a;
+    --selenium-warning: #ffb224;
+
+    --sl-mode-secondary-mix: 62%;
+    --sl-mode-tertiary-mix: 48%;
+    --sl-mode-elevated-accent: 30%;
+    --sl-mode-tooltip-accent: 30%;
+    --sl-mode-shadow-accent: 30%;
+    --sl-mode-shadow-alpha: 40%;
+    --sl-mode-gradient-start-accent: 8%;
+    --sl-mode-gradient-end-accent: 50%;
+    --sl-mode-intro-start-mix: 0%;
+    --sl-mode-intro-end-mix: 100%;
+
+    --sl-glass-filter: blur(12px);
+
+    --sl-shimmer-alpha: 0.7;
+    --sl-shimmer-grain-alpha: 0.15;
+    --sl-shimmer-grain-luminance: 144;
+    --sl-shimmer-grain-contrast: 64;
+    --sl-shimmer-grain-saturation: 32;
+    --sl-shimmer-intro-alpha: 1;
+    --sl-shimmer-speed-up-shine-boost: 0.15;
+  }
+
+  :root,
+  .sl-theme {
+    --sl-font: var(
+      --selenium-font,
+      "Instrument Sans Variable",
+      system-ui,
+      Helvetica,
+      Arial,
+      sans-serif
+    );
+
+    --sl-foreground: var(--selenium-foreground);
+    --sl-background: var(--selenium-background);
+    --sl-surface: var(--selenium-surface, var(--selenium-background));
+    --sl-accent: var(--selenium-accent);
+    --sl-accent-hover: var(
+      --selenium-accent-hover,
+      color-mix(in srgb, var(--selenium-accent) 96%, white)
+    );
+    --sl-accent-press: var(
+      --selenium-accent-press,
+      color-mix(in srgb, var(--selenium-accent) 93%, black)
+    );
+    --sl-on-accent: var(
+      --selenium-on-accent,
+      oklch(from var(--selenium-accent) clamp(0.15, calc((0.65 - l) * 1000), 0.97) calc(c * 0.15) h)
+    );
+    --sl-on-secondary: var(
+      --selenium-on-secondary,
+      oklch(from var(--selenium-foreground) clamp(0.15, calc((0.65 - l) * 1000), 0.97) calc(c * 0.15) h)
+    );
+    --sl-on-danger: var(
+      --selenium-on-danger,
+      oklch(from var(--selenium-danger) clamp(0.15, calc((0.65 - l) * 1000), 0.97) calc(c * 0.15) h)
+    );
+    --sl-on-success: var(
+      --selenium-on-success,
+      oklch(from var(--selenium-success) clamp(0.15, calc((0.65 - l) * 1000), 0.97) calc(c * 0.15) h)
+    );
+    --sl-on-warning: var(
+      --selenium-on-warning,
+      oklch(from var(--selenium-warning) clamp(0.15, calc((0.65 - l) * 1000), 0.97) calc(c * 0.15) h)
+    );
+
+    --sl-secondary: var(
+      --selenium-secondary,
+      color-mix(
+        in srgb,
+        var(--selenium-foreground) var(--sl-mode-secondary-mix),
+        var(--selenium-background)
+      )
+    );
+    --sl-tertiary: var(
+      --selenium-tertiary,
+      color-mix(
+        in srgb,
+        var(--selenium-foreground) var(--sl-mode-tertiary-mix),
+        var(--selenium-background)
+      )
+    );
+
+    --sl-danger: var(--selenium-danger);
+    --sl-success: var(--selenium-success);
+    --sl-warning: var(--selenium-warning);
+
+    --sl-elevated: var(
+      --selenium-elevated,
+      color-mix(
+        in srgb,
+        var(--selenium-accent) var(--sl-mode-elevated-accent),
+        var(--selenium-foreground)
+      )
+    );
+    --sl-elevated-5: color-mix(in srgb, var(--sl-elevated) 5%, transparent);
+    --sl-elevated-7: color-mix(in srgb, var(--sl-elevated) 7%, transparent);
+    --sl-elevated-10: color-mix(in srgb, var(--sl-elevated) 10%, transparent);
+    --sl-elevated-15: color-mix(in srgb, var(--sl-elevated) 15%, transparent);
+    --sl-elevated-20: color-mix(in srgb, var(--sl-elevated) 20%, transparent);
+    --sl-elevated-25: color-mix(in srgb, var(--sl-elevated) 25%, transparent);
+    --sl-elevated-30: color-mix(in srgb, var(--sl-elevated) 30%, transparent);
+    --sl-elevated-40: color-mix(in srgb, var(--sl-elevated) 40%, transparent);
+    --sl-elevated-50: color-mix(in srgb, var(--sl-elevated) 50%, transparent);
+
+    --sl-tooltip: var(
+      --selenium-tooltip,
+      color-mix(
+        in srgb,
+        var(--selenium-accent) var(--sl-mode-tooltip-accent),
+        var(--selenium-background)
+      )
+    );
+    --sl-tooltip-shadow: color-mix(
+      in srgb,
+      color-mix(
+        in srgb,
+        var(--selenium-accent) var(--sl-mode-shadow-accent),
+        var(--selenium-background)
+      )
+      var(--sl-mode-shadow-alpha),
+      transparent
+    );
+
+    --sl-gradient-start: var(
+      --selenium-gradient-start,
+      color-mix(
+        in srgb,
+        var(--selenium-accent) var(--sl-mode-gradient-start-accent),
+        var(--selenium-background)
+      )
+    );
+    --sl-gradient-end: var(
+      --selenium-gradient-end,
+      color-mix(
+        in srgb,
+        var(--selenium-accent) var(--sl-mode-gradient-end-accent),
+        var(--selenium-background)
+      )
+    );
+    --sl-intro-gradient-start: color-mix(
+      in srgb,
+      var(--sl-gradient-end) var(--sl-mode-intro-start-mix),
+      var(--sl-gradient-start)
+    );
+    --sl-intro-gradient-end: color-mix(
+      in srgb,
+      var(--sl-gradient-end) var(--sl-mode-intro-end-mix),
+      var(--sl-gradient-start)
+    );
+    --sl-intro-gradient: linear-gradient(
+      180deg,
+      var(--sl-intro-gradient-start) 0%,
+      var(--sl-intro-gradient-end) 100%
+    );
+    --sl-shimmer-highlight: var(--sl-gradient-end);
+    --sl-shimmer-start: var(--sl-gradient-start);
+
+    --sl-radius-mid: var(--selenium-radius-mid, 12px);
+    --sl-radius-card: var(--selenium-radius-card, 20px);
+
+    --sl-gap-1: 6px;
+    --sl-gap-2: 8px;
+    --sl-gap-3: 12px;
+    --sl-gap-4: 20px;
+
+    --sl-shimmer-size: 350px;
+  }
+}
+
+@theme inline {
+  --color-foreground: var(--sl-foreground);
+  --color-background: var(--sl-background);
+  --color-surface: var(--sl-surface);
+  --color-accent: var(--sl-accent);
+  --color-primary: var(--sl-foreground);
+  --color-secondary: var(--sl-secondary);
+  --color-tertiary: var(--sl-tertiary);
+  --color-sl-white: var(--sl-on-accent);
+  --color-on-accent: var(--sl-on-accent);
+  --color-on-secondary: var(--sl-on-secondary);
+  --color-on-danger: var(--sl-on-danger);
+  --color-on-success: var(--sl-on-success);
+  --color-on-warning: var(--sl-on-warning);
+  --color-sl-blue: var(--sl-accent);
+  --color-sl-blue-hover: var(--sl-accent-hover);
+  --color-sl-blue-press: var(--sl-accent-press);
+  --color-tooltip: var(--sl-tooltip);
+
+  --color-danger: var(--sl-danger);
+  --color-success: var(--sl-success);
+  --color-warning: var(--sl-warning);
+
+  --color-elevated-5: var(--sl-elevated-5);
+  --color-elevated-7: var(--sl-elevated-7);
+  --color-elevated-10: var(--sl-elevated-10);
+  --color-elevated-15: var(--sl-elevated-15);
+  --color-elevated-20: var(--sl-elevated-20);
+  --color-elevated-25: var(--sl-elevated-25);
+  --color-elevated-30: var(--sl-elevated-30);
+  --color-elevated-40: var(--sl-elevated-40);
+  --color-elevated-50: var(--sl-elevated-50);
+
+  --radius-mid: var(--sl-radius-mid);
+  --radius-card: var(--sl-radius-card);
+
+  --shadow-tooltip: 4px 4px 10px 0 var(--sl-tooltip-shadow);
+}
+
+@theme {
+  --animate-sl-skeleton: sl-skeleton 1.2s ease-in-out infinite;
+  --animate-sl-spin: sl-spin 1s linear infinite;
+
+  @keyframes sl-skeleton {
+    0% {
+      background-position: calc(var(--sl-shimmer-size) * -1) 0;
+    }
+    100% {
+      background-position: calc(var(--sl-shimmer-size) + 100%) 0;
+    }
+  }
+
+  @keyframes sl-spin {
+    from {
+      transform: rotate(0);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

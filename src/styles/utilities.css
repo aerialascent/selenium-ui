@@ -1,0 +1,100 @@
+@utility sl-display {
+  margin: 0;
+  font-size: 43px;
+  font-weight: 500;
+  line-height: 110%;
+  letter-spacing: -2%;
+  color: var(--sl-foreground);
+
+  @media screen and (max-width: 535px) {
+    font-size: 38px;
+  }
+}
+
+@utility sl-title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 110%;
+  letter-spacing: -2%;
+  color: var(--sl-foreground);
+
+  @media screen and (max-width: 535px) {
+    font-size: 30px;
+  }
+}
+
+@utility sl-heading {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 120%;
+  color: var(--sl-foreground);
+}
+
+@utility sl-subheading {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 120%;
+  color: var(--sl-foreground);
+}
+
+@utility sl-body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 122%;
+  color: var(--sl-secondary);
+}
+
+@utility sl-caption {
+  margin: 0;
+  font-size: 16px;
+  line-height: 122%;
+  color: var(--sl-secondary);
+}
+
+@utility sl-strong {
+  font-weight: 600;
+}
+
+@utility sl-center {
+  text-align: center;
+}
+
+@utility sl-tone-primary {
+  color: var(--sl-foreground);
+}
+
+@utility sl-tone-secondary {
+  color: var(--sl-secondary);
+}
+
+@utility sl-tone-tertiary {
+  color: var(--sl-tertiary);
+}
+
+@utility sl-tone-white {
+  color: var(--sl-on-accent);
+}
+
+@utility sl-action-buttons {
+  display: flex;
+  gap: var(--sl-gap-1);
+
+  & > .sl-button {
+    border-radius: 30px;
+  }
+}
+
+@utility sl-glass-children {
+  & > * .sl-button:not([data-primary]):not([data-color]),
+  & > * .sl-checkbox-control,
+  & > * .sl-input-field,
+  & > * .sl-dropdown,
+  & > * .sl-skeleton {
+    --sl-elevated-7: color-mix(in srgb, var(--sl-elevated) 9%, transparent);
+
+    backdrop-filter: var(--sl-glass-filter);
+  }
+}
