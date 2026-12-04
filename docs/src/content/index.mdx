@@ -1,0 +1,35 @@
+selenium-ui is a set of React components built on [Base UI](https://base-ui.com) and styled with Tailwind CSS v4. It gives you accessible primitives with a soft, glassy look that you can retheme with a few CSS variables.
+
+<Preview name="guides/intro" />
+
+## Principles
+
+- **Accessible.** Interactive components wrap Base UI primitives, so keyboard handling, focus management and ARIA come built in.
+- **Themeable.** Pick a foreground, background and accent color; the rest of the palette is derived. See [Theming](/docs/theming).
+- **Yours to style.** Components accept `className`, merged with `tailwind-merge`, so your utilities win over the defaults.
+- **Composable.** Complex components are exposed as parts (`Card`, `CardHeader`, `CardTitle`, ...) that you assemble yourself.
+
+## Example
+
+```tsx
+import { Button, Card, CardContent, CardHeader, CardTitle, Input, Switch } from "selenium-ui"
+
+export function Notifications() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Notifications</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Input aria-label="Email" placeholder="you@example.com" />
+        <Switch defaultChecked>Product updates</Switch>
+        <Button primary>Save</Button>
+      </CardContent>
+    </Card>
+  )
+}
+```
+
+## Next
+
+Head to [Installation](/docs/installation), or jump straight to a component such as [Button](/docs/components/button) or [Switch](/docs/components/switch).

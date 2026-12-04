@@ -1,0 +1,46 @@
+`Text` renders a piece of text with a size variant and an optional tone.
+
+<Preview name="guides/typography-variants" start />
+
+## Usage
+
+```tsx
+import { Text } from "selenium-ui"
+
+<Text variant="title">Settings</Text>
+<Text tone="secondary">Manage your account.</Text>
+```
+
+## Examples
+
+### Tones
+
+`tone` picks a text color from the theme. `white` is the text color for accent fills.
+
+<Preview name="guides/typography-tones" />
+
+### Tag and alignment
+
+Each variant has a default tag. Use `tag` to choose a different element (it replaces `variant`), and `center` to center text.
+
+<Preview name="guides/typography-tag" start />
+
+## Utility classes
+
+The same styles are available as Tailwind utilities for any element: `sl-display`, `sl-title`, `sl-heading`, `sl-subheading`, `sl-body`, `sl-caption`, `sl-strong`, `sl-center`, and the tones `sl-tone-primary`, `sl-tone-secondary`, `sl-tone-tertiary`, `sl-tone-white`.
+
+```tsx
+<h2 className="sl-title sl-tone-secondary">Section</h2>
+```
+
+The base styles also set sizes for plain `h1` to `h6` (43px down to 12px), so unstyled headings match.
+
+## API Reference
+
+<PropsTable title="Text" rows={[
+  { name: "variant", type: '"display" | "title" | "heading" | "subheading" | "body" | "caption"', default: '"body"', description: "Size and weight. Default tags: display h1, title h2, heading h3, subheading h4, body and caption p." },
+  { name: "tag", type: '"h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span" | "div"', description: "Element to render. Cannot be combined with variant." },
+  { name: "tone", type: '"primary" | "secondary" | "tertiary" | "white"', description: "Text color. Inherits the variant color when omitted." },
+  { name: "center", type: "boolean", default: "false", description: "Center-align the text." },
+  { name: "className", type: "string", description: "Merged with the component classes." },
+]} />

@@ -1,0 +1,41 @@
+Many components take a `color` prop typed as `ThemeColor`:
+
+```ts
+type ThemeColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+```
+
+Each value maps onto theme variables, so recoloring the theme recolors the components.
+
+<Preview name="guides/colors-grid" start />
+
+| Value | Source |
+| --- | --- |
+| `default` | Neutral: translucent `--sl-elevated` tints. |
+| `primary` | `--selenium-accent`. |
+| `secondary` | `--selenium-foreground`, with `on-secondary` text. |
+| `success` | `--selenium-success`. |
+| `warning` | `--selenium-warning`. |
+| `danger` | `--selenium-danger`. |
+
+## Usage
+
+```tsx
+import { Button, Switch, type ThemeColor } from "selenium-ui"
+
+const color: ThemeColor = "success"
+
+<Button color={color}>Save</Button>
+<Switch color="danger">Delete after use</Switch>
+```
+
+`ThemeColor` is exported from `selenium-ui`.
+
+## Components with `color`
+
+`Alert`, `Badge`, `Button`, `Checkbox`, `CheckboxGroup`, `Link`, `Progress`, `Radio`, `RadioGroup`, `Slider`, `Switch`, `Toggle`, `ToggleButton` and `ToggleButtonGroup`. Each page lists the default and what the color affects (a track, a fill, a checked state).
+
+<Preview name="guides/colors-alert" />
+
+## Custom colors
+
+Colors are not a fixed palette: change the theme variables to change what `primary`, `success`, `warning` and `danger` mean. See [Theming](/docs/theming). To tint a single component differently, scope a theme with `.sl-theme` around it.

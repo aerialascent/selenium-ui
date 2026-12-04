@@ -1,0 +1,36 @@
+Icons are re-exports of [lucide-react](https://lucide.dev) icons under an `Icon` prefix. They are plain React components that accept the usual lucide props (`size`, `strokeWidth`, `className`, ...) and inherit `currentColor`.
+
+<Preview name="guides/icons-grid" start />
+
+## Usage
+
+```tsx
+import { Button, IconPlus } from "selenium-ui"
+
+<Button>
+  <IconPlus className="size-4" />
+  New item
+</Button>
+```
+
+## Names
+
+Some icons are renamed from their lucide original:
+
+| Export | lucide icon |
+| --- | --- |
+| `IconCheckCircle` | `CircleCheck` |
+| `IconWorld` | `Globe` |
+| `IconLoader` | `LoaderCircle` |
+| `IconError` | `OctagonAlert` |
+| `IconBang` | `SearchAlert` |
+| `IconWarning` | `TriangleAlert` |
+| `IconHome` | `House` |
+| `IconDashboard` | `LayoutDashboard` |
+| `IconSidebar` | `PanelLeft` |
+
+The rest map directly: `IconArrowDown`, `IconArrowLeft`, `IconArrowRight`, `IconArrowUp`, `IconCheck`, `IconChevronDown`, `IconChevronRight`, `IconChevronsUpDown`, `IconCopy`, `IconDownload`, `IconEllipsis`, `IconExternalLink`, `IconInfo`, `IconLink`, `IconMinus`, `IconPlus`, `IconSearch`, `IconX`, `IconBoxes`, `IconCalendar`, `IconFolder`, `IconInbox`, `IconLogOut`, `IconSettings`, `IconSparkles`, `IconUsers`.
+
+## Other icons
+
+The set is small on purpose. For anything else, install `lucide-react` and use its icons directly; they work the same way.

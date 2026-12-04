@@ -1,0 +1,62 @@
+## Install
+
+```bash
+npm install selenium-ui
+```
+
+Peer dependencies: `react` and `react-dom` (18 or 19) and `tailwindcss` `^4`. Install them if your project does not have them yet:
+
+```bash
+npm install react react-dom tailwindcss
+```
+
+## Set up the styles
+
+Import the library stylesheet in your main CSS file, after Tailwind:
+
+```css
+@import "tailwindcss";
+@import "selenium-ui/styles.css";
+```
+
+The stylesheet defines the theme variables, base element styles and the `sl-*` utilities, and registers the library's classes with Tailwind so they are not purged. Nothing else is needed: no Tailwind config, no path alias.
+
+<Callout title="Tailwind v4">
+selenium-ui requires Tailwind CSS v4 (CSS-first configuration). Make sure your bundler runs the Tailwind plugin, for example `@tailwindcss/vite`.
+</Callout>
+
+## Use a component
+
+<Preview name="guides/first-component" />
+
+```tsx
+import { Button } from "selenium-ui"
+
+export function App() {
+  return <Button primary>Hello, selenium-ui</Button>
+}
+```
+
+## Font
+
+The default font is Instrument Sans Variable, falling back to `system-ui`. The font file is not bundled. Load it yourself, for example with Fontsource:
+
+```bash
+npm install @fontsource-variable/instrument-sans
+```
+
+```ts
+import "@fontsource-variable/instrument-sans"
+```
+
+To use another font, set `--selenium-font` (see [Theming](/docs/theming)):
+
+```css
+:root {
+  --selenium-font: "Inter Variable", system-ui, sans-serif;
+}
+```
+
+## Dark mode
+
+Dark mode follows `prefers-color-scheme` by default. Force a mode by setting `data-theme="light"` or `data-theme="dark"` on the `html` element. See [Theming](/docs/theming).

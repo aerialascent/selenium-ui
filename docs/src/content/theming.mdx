@@ -1,0 +1,92 @@
+Theming is driven by CSS custom properties prefixed `--selenium-`. Override them in your own CSS (after the `selenium-ui/styles.css` import); everything else is derived from them. Want a head start? Copy one of the [theme presets](/docs/theme-presets).
+
+<Preview name="guides/theming-local" start />
+
+The three cards above are themed locally by setting variables on an element with the `sl-theme` class.
+
+## Variables
+
+```css
+:root {
+  --selenium-foreground: #0d1c64; /* text */
+  --selenium-background: #fbfcff; /* page background */
+  --selenium-accent: #3450d1;     /* primary actions, focus ring */
+
+  --selenium-danger: #d6334a;
+  --selenium-success: #218358;
+  --selenium-warning: #ab6400;
+}
+```
+
+| Variable | Purpose | Light default | Dark default |
+| --- | --- | --- | --- |
+| `--selenium-foreground` | Text and the `secondary` color | `#0d1c64` | `#e3e6f2` |
+| `--selenium-background` | Page background | `#fbfcff` | `#0e1123` |
+| `--selenium-accent` | Primary color and focus ring | `#3450d1` | `#3450d1` |
+| `--selenium-danger` | `danger` color | `#d6334a` | `#ff6369` |
+| `--selenium-success` | `success` color | `#218358` | `#4cc38a` |
+| `--selenium-warning` | `warning` color | `#ab6400` | `#ffb224` |
+| `--selenium-surface` | Popup and card surface | the background | the background |
+| `--selenium-font` | Font family | Instrument Sans Variable | same |
+| `--selenium-radius-mid` | Control radius | `12px` | same |
+| `--selenium-radius-card` | Card radius | `20px` | same |
+
+Text colors on top of accent, secondary, danger, success and warning fills (`on-accent`, `on-danger`, ...) are computed automatically to stay legible.
+
+## Derived tokens
+
+These are computed from the variables above, so you rarely set them. Each has an optional `--selenium-*` override if you need exact control:
+
+| Token | Derived from | Override |
+| --- | --- | --- |
+| `--sl-secondary`, `--sl-tertiary` | foreground mixed into background | `--selenium-secondary`, `--selenium-tertiary` |
+| `--sl-accent-hover`, `--sl-accent-press` | accent, lightened or darkened | `--selenium-accent-hover`, `--selenium-accent-press` |
+| `--sl-on-accent`, `--sl-on-secondary`, `--sl-on-danger`, `--sl-on-success`, `--sl-on-warning` | contrast against the fill | `--selenium-on-accent`, ... |
+| `--sl-elevated`, `--sl-elevated-5` to `--sl-elevated-50` | accent mixed with foreground, at 5% to 50% alpha | `--selenium-elevated` |
+| `--sl-tooltip` | accent mixed into background (glass fill) | `--selenium-tooltip` |
+| `--sl-gradient-start`, `--sl-gradient-end` | accent mixed into background | `--selenium-gradient-start`, `--selenium-gradient-end` |
+
+They are exposed as Tailwind colors too: `bg-accent`, `text-foreground`, `bg-surface`, `text-danger`, `bg-elevated-10`, and so on.
+
+## Light and dark mode
+
+Dark values apply when the system prefers dark. Override that by setting `data-theme` on the root element:
+
+```html
+<html data-theme="dark"> <!-- or "light" -->
+```
+
+With no attribute, the theme follows `prefers-color-scheme`. Your overrides of `--selenium-*` replace both modes unless you scope them:
+
+```css
+:root {
+  --selenium-accent: #7c3aed;
+}
+
+:root[data-theme="dark"] {
+  --selenium-accent: #a78bfa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --selenium-accent: #a78bfa;
+  }
+}
+```
+
+## Scoped themes
+
+The derived tokens are defined on both `:root` and `.sl-theme`. Add the class to any element and set `--selenium-*` variables on it to theme just that subtree:
+
+```tsx
+<div
+  className="sl-theme"
+  style={{ "--selenium-accent": "#1f8a4c", background: "var(--sl-background)" } as React.CSSProperties}
+>
+  <Button primary>Green</Button>
+</div>
+```
+
+<Callout>
+Mode-dependent values (for example how strongly the accent tints surfaces) are set on the root and inherited, so a scoped theme keeps the page's light or dark tuning.
+</Callout>

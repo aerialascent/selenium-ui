@@ -1,0 +1,47 @@
+Keyboard focus shows a 3px ring in the accent color at 35% opacity. It only appears for `:focus-visible`, so mouse clicks do not show it.
+
+## Per component
+
+Components that take `RingProps` accept a `ringColor` prop typed as `ThemeColor`.
+
+<Preview name="guides/ring-color" />
+
+Press Tab to see each ring.
+
+```tsx
+<Button ringColor="danger">Delete</Button>
+<Input aria-label="Name" ringColor="success" />
+```
+
+`ringColor` sets the `--sl-ring` custom property on the component. When unset, the ring falls back to `--sl-accent`. The mapping is:
+
+| `ringColor` | `--sl-ring` |
+| --- | --- |
+| `default` | `--sl-elevated` |
+| `primary` | `--sl-accent` |
+| `secondary` | `--sl-foreground` |
+| `success` | `--sl-success` |
+| `warning` | `--sl-warning` |
+| `danger` | `--sl-danger` |
+
+## Inherited by descendants
+
+`--sl-ring` is an inherited property, so setting it on a container recolors the rings of every focusable descendant. This is how `ringColor` on a group, tab list or accordion affects its items.
+
+<Preview name="guides/ring-inherit" />
+
+## Globally
+
+Set `--sl-ring` on the root to recolor every ring in your app:
+
+```css
+:root {
+  --sl-ring: var(--sl-success);
+}
+```
+
+Plain `button` and `a` elements get the same ring from the base styles, using `--sl-ring` as well.
+
+## Forced colors
+
+In Windows high-contrast (forced-colors) mode `box-shadow` is stripped. Base styles for `button` and `a` therefore also draw a transparent 2px outline, which forced-colors mode renders in a system color.
