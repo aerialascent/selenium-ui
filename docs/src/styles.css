@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "selenium-ui/styles.css";
+@source "./";
+
+/* Follow the library's theme switch: `data-theme` wins, otherwise the OS preference. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) & {
+      @slot;
+    }
+  }
+  :root[data-theme="dark"] & {
+    @slot;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.docs-code pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 1.1rem 1.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  tab-size: 2;
+  background: transparent !important;
+  color: var(--sl-foreground);
+}
+
+.docs-code code {
+  font-family: inherit;
+  display: grid;
+}
+
+.docs-code .shiki span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme="dark"] .docs-code .shiki span {
+  color: var(--shiki-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .docs-code .shiki span {
+    color: var(--shiki-dark);
+  }
+}
+
+/* The code grid collapses empty lines to zero height; keep blank lines as blank lines. */
+.docs-code .line {
+  min-height: 1lh;
+}
