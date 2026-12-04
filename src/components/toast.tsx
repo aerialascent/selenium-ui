@@ -39,7 +39,7 @@ function ToastList() {
         </div>
         <ToastPrimitive.Close
           aria-label="Close"
-          className="-mt-1 -mr-2 inline-flex size-[30px] shrink-0 items-center justify-center rounded-full bg-elevated-7 text-primary transition-colors duration-200 hover:bg-elevated-10 active:bg-elevated-15 [&_svg]:size-4 [&_svg]:stroke-[1.8px]"
+          className="inline-flex size-[30px] shrink-0 items-center justify-center rounded-full text-primary transition-colors duration-200 hover:bg-elevated-10 active:bg-elevated-15 [&_svg]:size-4 [&_svg]:stroke-[1.8px]"
         >
           <IconX aria-hidden="true" />
         </ToastPrimitive.Close>
