@@ -3,7 +3,7 @@
 
 Fancy UI components based on [imputnet/helium-prism](https://github.com/imputnet/helium-prism) for React.
 
-[GitHub](https://github.com/aerialascent/selenium-ui) &bull; [npm](https://www.npmjs.com/package/selenium-ui)
+[GitHub](https://github.com/aerialascent/selenium-ui) • [Docs](https://selenium.ascent.rest) • [npm](https://www.npmjs.com/package/selenium-ui)
 </div>
 
 ## Getting Started
@@ -17,52 +17,24 @@ Installing is simple, as it's available on [npm](https://www.npmjs.com/package/s
 bun add selenium-ui
 ```
 
-From there, just import whatever components you need to use
+Then, use a component or two
 
-## Theming
+```jsx
+import { Button } from "selenium-ui"
+import { useState } from "react"
 
-By default, if no theme tokens are set, the components will render unstyled.
+export default function App() {
+    const [count, setCount] = useState(0)
 
-Example setup:
-```css
-@import "tailwindcss";
-@import "selenium-ui/styles.css";
-
-:root {
-  --selenium-foreground: #0d1c64;
-  --selenium-background: #fbfcff;
-  --selenium-surface: #fbfcff;
-  --selenium-accent: #3450d1;
-  --selenium-danger: #d6334a;
-  --selenium-success: #218358;
-  --selenium-warning: #ab6400;
-
-  --selenium-radius-mid: 12px;
-  --selenium-radius-card: 20px;
-  --selenium-font: "Instrument Sans Variable", system-ui, Helvetica, Arial, sans-serif;
-}
-
-:root[data-theme="dark"] {
-  --selenium-foreground: #e3e6f2;
-  --selenium-background: #0e1123;
-  --selenium-surface: #0e1123;
-  --selenium-accent: #3450d1;
-  --selenium-danger: #ff6369;
-  --selenium-success: #4cc38a;
-  --selenium-warning: #ffb224;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --selenium-foreground: #e3e6f2;
-    --selenium-background: #0e1123;
-    --selenium-surface: #0e1123;
-    --selenium-accent: #3450d1;
-    --selenium-danger: #ff6369;
-    --selenium-success: #4cc38a;
-    --selenium-warning: #ffb224;
-  }
+    return (
+        <div>
+            <h1>Click the button</h1>
+            <Button primary onClick={() => { setCount(count + 1) }}>{count}</Button>
+        </div>
+    )
 }
 ```
 
-You can build off of this and define your own theme and colors, and (most) components will automatically adjust their text color to contrast better on darker or lighter surfaces.
+## Documentation
+
+Larger reference of props, components, imports, better setup instructions, and demos can be found at the [docs](https://selenium.ascent.rest).
