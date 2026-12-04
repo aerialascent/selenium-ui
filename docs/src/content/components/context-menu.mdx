@@ -1,0 +1,64 @@
+<Preview name="context-menu/basic" />
+
+## Usage
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+} from "selenium-ui"
+
+<ContextMenu>
+  <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>Reload</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+The menu opens at the pointer on right-click or long-press of the trigger area. The item parts are the same components as [Dropdown Menu](/docs/components/dropdown-menu): `ContextMenuItem` is `DropdownMenuItem`, and so on.
+
+## Examples
+
+### Submenu
+
+Nest a `ContextMenuSub` with a `ContextMenuSubTrigger` and `ContextMenuSubContent`.
+
+<Preview name="context-menu/submenu" />
+
+### Checkbox and radio items
+
+Use `ContextMenuCheckboxItem` for toggles and `ContextMenuRadioGroup` with `ContextMenuRadioItem` for single choice, optionally grouped under a `ContextMenuLabel`.
+
+<Preview name="context-menu/selection" />
+
+## API Reference
+
+<PropsTable title="ContextMenu" from={{ label: "ContextMenu.Root", href: "https://base-ui.com/react/components/context-menu#root" }} rows={[]} />
+
+<PropsTable title="ContextMenuTrigger" from={{ label: "ContextMenu.Trigger", href: "https://base-ui.com/react/components/context-menu#trigger" }} rows={[]} />
+
+<PropsTable title="ContextMenuContent" from={{ label: "ContextMenu.Popup", href: "https://base-ui.com/react/components/context-menu#popup" }} rows={[
+  { name: "side", type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end"', description: "Positioner side, passed to ContextMenu.Positioner." },
+  { name: "align", type: '"start" | "center" | "end"', description: "Positioner alignment." },
+  { name: "sideOffset", type: "number | function", description: "Distance from the anchor." },
+  { name: "alignOffset", type: "number | function", description: "Offset along the alignment axis." },
+  { name: "collisionPadding", type: "Padding", description: "Padding kept from the viewport edges." },
+  { name: "className", type: "string | function", description: "Merged with the menu popup styles." },
+]} />
+
+### Items
+
+These are aliases of the Dropdown Menu parts; see [Dropdown Menu API](/docs/components/dropdown-menu#api-reference) for their props.
+
+| Component | Alias of |
+| --- | --- |
+| `ContextMenuItem` | `DropdownMenuItem` (supports `destructive`) |
+| `ContextMenuCheckboxItem` | `DropdownMenuCheckboxItem` |
+| `ContextMenuRadioGroup` / `ContextMenuRadioItem` | `DropdownMenuRadioGroup` / `DropdownMenuRadioItem` |
+| `ContextMenuGroup` / `ContextMenuLabel` | `DropdownMenuGroup` / `DropdownMenuLabel` |
+| `ContextMenuSeparator` | `DropdownMenuSeparator` |
+| `ContextMenuShortcut` | `DropdownMenuShortcut` |
+| `ContextMenuSub` / `ContextMenuSubTrigger` / `ContextMenuSubContent` | `DropdownMenuSub` / `DropdownMenuSubTrigger` / `DropdownMenuSubContent` |

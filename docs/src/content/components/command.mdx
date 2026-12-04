@@ -1,0 +1,92 @@
+<Preview name="command/inline" height="h-[380px]" start />
+
+## Usage
+
+`Command` is an always-open list with a search input. Pass `items` (flat, or grouped as `{ value, items }`) and render them with function children.
+
+```tsx
+import {
+  Command,
+  CommandInput,
+  CommandList,
+  CommandGroup,
+  CommandItem,
+  CommandShortcut,
+} from "selenium-ui"
+
+<Command items={groups}>
+  <CommandInput aria-label="Search" placeholder="Type a command…" />
+  <CommandList>
+    {(group) => (
+      <CommandGroup key={group.value} heading={group.value} items={group.items}>
+        {(item) => (
+          <CommandItem key={item.value} value={item}>
+            {item.label}
+            <CommandShortcut>{item.shortcut}</CommandShortcut>
+          </CommandItem>
+        )}
+      </CommandGroup>
+    )}
+  </CommandList>
+</Command>
+```
+
+## Examples
+
+### Flat list
+
+Without groups, `CommandList` renders items directly. `emptyMessage` customizes the no-results text.
+
+<Preview name="command/flat" height="h-[320px]" start />
+
+### In a dialog
+
+Wrap `Command` in `CommandDialogContent` inside a `Dialog` for a palette overlay.
+
+<Preview name="command/dialog" height="h-[300px]" />
+
+## API Reference
+
+<PropsTable title="Command" from={{ label: "Autocomplete.Root", href: "https://base-ui.com/react/components/autocomplete#root" }} rows={[
+  { name: "autoHighlight", type: "boolean | 'always'", default: '"always"', description: "Highlights the first match while typing." },
+  { name: "keepHighlight", type: "boolean", default: "true", description: "Keeps the highlight when the pointer leaves the list." },
+  { name: "ringColor", type: "ThemeColor", description: "Color of the focus ring." },
+  { name: "className", type: "string", description: "Applied to the wrapping element." },
+]} />
+
+`Command` always sets `open` and `inline`, so those props (and `children` as a function) are not accepted.
+
+<PropsTable title="CommandInput" from={{ label: "Autocomplete.Input", href: "https://base-ui.com/react/components/autocomplete#input" }} rows={[
+  { name: "className", type: "string", description: "Merged with the input's classes. A search icon is rendered before it." },
+]} />
+
+<PropsTable title="CommandList" from={{ label: "Autocomplete.List", href: "https://base-ui.com/react/components/autocomplete#list" }} rows={[
+  { name: "emptyMessage", type: "ReactNode", default: '"No results found."', description: "Shown when no items match." },
+]} />
+
+<PropsTable title="CommandGroup" rows={[
+  { name: "items", type: "readonly Item[]", required: true, description: "Items of this group." },
+  { name: "children", type: "(item: Item, index: number) => ReactNode", required: true, description: "Renders each item." },
+  { name: "heading", type: "ReactNode", description: "Group label." },
+  { name: "className", type: "string", description: "Merged with the group's classes." },
+]} />
+
+#### CommandItem
+
+Accepts every prop of Base UI’s [Autocomplete.Item](https://base-ui.com/react/components/autocomplete#item).
+
+<PropsTable title="CommandShortcut" rows={[
+  { name: "…props", type: "span props", description: "A trailing, muted `span` for keyboard hints." },
+]} />
+
+`CommandSeparator` wraps `Autocomplete.Separator`.
+
+<PropsTable title="CommandDialogContent" from={{ label: "Dialog.Popup", href: "https://base-ui.com/react/components/dialog#popup" }} rows={[
+  { name: "className", type: "string | function", description: "Merged with the glass popup styles." },
+]} />
+
+Renders the portal, backdrop and a popup labelled "Command palette". Use it inside `Dialog`.
+
+## Accessibility
+
+Arrow keys move the highlight, Enter selects, and Escape closes the dialog. Always give `CommandInput` an `aria-label`.

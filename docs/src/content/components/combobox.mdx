@@ -1,0 +1,100 @@
+<Preview name="combobox/basic" height="h-[360px]" start />
+
+## Usage
+
+Pass `items` to `Combobox` to enable filtering, and render them with a function child of `ComboboxList`.
+
+```tsx
+import {
+  Combobox,
+  ComboboxInput,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxList,
+  ComboboxItem,
+} from "selenium-ui"
+
+const items = ["Apple", "Banana", "Cherry"]
+
+<Combobox items={items}>
+  <ComboboxInput aria-label="Fruit" placeholder="Select a fruit" />
+  <ComboboxContent>
+    <ComboboxEmpty>No results.</ComboboxEmpty>
+    <ComboboxList>
+      {(item: string) => (
+        <ComboboxItem key={item} value={item}>
+          {item}
+        </ComboboxItem>
+      )}
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
+```
+
+## Examples
+
+### Controlled with clear button
+
+`showClear` adds a button that clears the value.
+
+<Preview name="combobox/controlled" height="h-[360px]" start />
+
+### Small, no trigger
+
+<Preview name="combobox/small" height="h-[320px]" start />
+
+### Groups
+
+Pass items shaped as `{ value, items }` and render them with `ComboboxGroup`, `ComboboxLabel` and `ComboboxCollection`.
+
+<Preview name="combobox/groups" height="h-[400px]" start />
+
+### Disabled
+
+<Preview name="combobox/disabled" />
+
+## API Reference
+
+#### Combobox
+
+Accepts every prop of Base UI’s [Combobox.Root](https://base-ui.com/react/components/combobox#root).
+
+<PropsTable title="ComboboxInput" from={{ label: "Combobox.Input", href: "https://base-ui.com/react/components/combobox#input" }} rows={[
+  { name: "small", type: "boolean", default: "false", description: "Compact height." },
+  { name: "width", type: "string", description: "CSS width of the input group, e.g. `\"260px\"`. Defaults to full width." },
+  { name: "showTrigger", type: "boolean", default: "true", description: "Show the chevron button that opens the list." },
+  { name: "showClear", type: "boolean", default: "false", description: "Show a button that clears the value." },
+  { name: "ringColor", type: "ThemeColor", description: "Color of the focus ring." },
+  { name: "className", type: "string", description: "Applied to the input group wrapper." },
+]} />
+
+<PropsTable title="ComboboxContent" from={{ label: "Combobox.Popup", href: "https://base-ui.com/react/components/combobox#popup" }} rows={[
+  { name: "side", type: '"top" | "bottom" | "left" | "right" | …', description: "Preferred side of the anchor. Forwarded to the positioner." },
+  { name: "align", type: '"start" | "center" | "end"', description: "Alignment against the anchor." },
+  { name: "sideOffset", type: "number", default: "6", description: "Distance from the anchor in pixels." },
+  { name: "alignOffset", type: "number", description: "Offset along the alignment axis." },
+  { name: "anchor", type: "Element | RefObject | …", description: "Custom anchor element." },
+  { name: "collisionPadding", type: "number | Padding", description: "Padding from the viewport edges." },
+]} />
+
+The popup renders in a portal and is as wide as the input.
+
+#### ComboboxList
+
+Accepts every prop of Base UI’s [Combobox.List](https://base-ui.com/react/components/combobox#list).
+
+#### ComboboxItem
+
+Accepts every prop of Base UI’s [Combobox.Item](https://base-ui.com/react/components/combobox#item).
+
+#### ComboboxEmpty
+
+Accepts every prop of Base UI’s [Combobox.Empty](https://base-ui.com/react/components/combobox#empty).
+
+#### ComboboxGroup, ComboboxCollection
+
+`ComboboxGroup` and `ComboboxCollection` re-export Base UI's `Combobox.Group` and `Combobox.Collection`. `ComboboxLabel` wraps `Combobox.GroupLabel` and `ComboboxSeparator` is a styled `Separator`.
+
+## Accessibility
+
+Built on Base UI: Arrow keys move through the list, Enter selects, Escape closes. Give `ComboboxInput` an `aria-label` or pair it with a `Field` label.

@@ -1,0 +1,72 @@
+<Preview name="dialog/basic" />
+
+## Usage
+
+```tsx
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "selenium-ui"
+
+<Dialog>
+  <DialogTrigger render={<Button />}>Open</DialogTrigger>
+  <DialogContent>
+    <DialogTitle>Title</DialogTitle>
+    <DialogDescription>Description</DialogDescription>
+    <DialogFooter>
+      <DialogClose render={<Button />}>Close</DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+`DialogContent` renders the portal, backdrop and glass popup for you.
+
+## Examples
+
+### Controlled
+
+Own the open state with `open` and `onOpenChange`; no trigger is needed.
+
+<Preview name="dialog/controlled" />
+
+### Form
+
+Put a form inside the dialog. `DialogClose` can close it on submit.
+
+<Preview name="dialog/form" />
+
+## API Reference
+
+<PropsTable title="Dialog" from={{ label: "Dialog.Root", href: "https://base-ui.com/react/components/dialog#root" }} rows={[]} />
+
+<PropsTable title="DialogTrigger" from={{ label: "Dialog.Trigger", href: "https://base-ui.com/react/components/dialog#trigger" }} rows={[]} />
+
+<PropsTable title="DialogContent" from={{ label: "Dialog.Popup", href: "https://base-ui.com/react/components/dialog#popup" }} rows={[
+  { name: "className", type: "string | function", description: "Merged with the popup surface styles." },
+]} />
+
+<PropsTable title="DialogTitle" from={{ label: "Dialog.Title", href: "https://base-ui.com/react/components/dialog#title" }} rows={[
+  { name: "className", type: "string | function", description: "Merged with the heading style." },
+]} />
+
+<PropsTable title="DialogDescription" from={{ label: "Dialog.Description", href: "https://base-ui.com/react/components/dialog#description" }} rows={[
+  { name: "className", type: "string | function", description: "Merged with the body text style." },
+]} />
+
+<PropsTable title="DialogClose" from={{ label: "Dialog.Close", href: "https://base-ui.com/react/components/dialog#close" }} rows={[]} />
+
+<PropsTable title="DialogFooter" rows={[
+  { name: "className", type: "string", description: "Merged onto the footer." },
+]} />
+
+A `div` that lays out actions in a right-aligned, wrapping row. All `div` props are passed through.
+
+## Accessibility
+
+Base UI wires `DialogTitle` and `DialogDescription` to the popup, traps focus while open, closes on `Escape` and returns focus to the trigger. Always render a `DialogTitle`.

@@ -1,0 +1,39 @@
+<Preview name="copy-icon/basic" />
+
+## Usage
+
+```tsx
+import { CopyIcon } from "selenium-ui"
+
+<CopyIcon check={copied} />
+```
+
+`CopyIcon` is a purely visual 18px icon: it cross-fades and scales between a copy glyph and a check mark when `check` changes. It does not copy anything itself; you own the clipboard call and the state.
+
+## Examples
+
+### Link variant
+
+Set `link` to show a link glyph instead of the copy glyph in the idle state.
+
+<Preview name="copy-icon/link" />
+
+### Copy to clipboard
+
+Flip `check` on after writing to the clipboard, then reset it after a delay.
+
+<Preview name="copy-icon/clipboard" />
+
+## API Reference
+
+<PropsTable title="CopyIcon" rows={[
+  { name: "check", type: "boolean", required: true, description: "Shows the check mark when true, the copy (or link) icon when false." },
+  { name: "link", type: "boolean", default: "false", description: "Uses the link icon instead of the copy icon in the idle state." },
+  { name: "className", type: "string", description: "Merged onto the root element." },
+]} />
+
+Renders a `div`; all other `div` attributes except `children` are passed through.
+
+## Accessibility
+
+The icon is decorative and has no accessible name or live region. Label the surrounding button, and announce the copied state yourself if it matters.
