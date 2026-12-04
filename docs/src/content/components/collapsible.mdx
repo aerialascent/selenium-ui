@@ -1,0 +1,40 @@
+<Preview name="collapsible/basic" height="h-[320px]" />
+
+## Usage
+
+```tsx
+import { Collapsible, CollapsibleTrigger, CollapsiblePanel } from "selenium-ui"
+
+<Collapsible>
+  <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+  <CollapsiblePanel>Hidden content</CollapsiblePanel>
+</Collapsible>
+```
+
+`CollapsibleTrigger` is unstyled. Pass `render={<Button />}` to style it as a button, as above.
+
+## Examples
+
+### Default open
+
+<Preview name="collapsible/default-open" />
+
+### Controlled
+
+<Preview name="collapsible/controlled" />
+
+## API Reference
+
+#### Collapsible
+
+Accepts every prop of Base UI’s [Collapsible.Root](https://base-ui.com/react/components/collapsible#root).
+
+#### CollapsibleTrigger
+
+Accepts every prop of Base UI’s [Collapsible.Trigger](https://base-ui.com/react/components/collapsible#trigger).
+
+<PropsTable title="CollapsiblePanel" from={{ label: "Collapsible.Panel", href: "https://base-ui.com/react/components/collapsible#panel" }} rows={[
+  { name: "className", type: "string | function", description: "Merged with the default height transition (200ms) and overflow clipping." },
+]} />
+
+`Collapsible` and `CollapsibleTrigger` are the Base UI parts re-exported as-is. Use `data-panel-open` on the trigger to style the open state.

@@ -1,0 +1,62 @@
+<Preview name="card/basic" />
+
+## Usage
+
+```tsx
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+  CardLink,
+} from "selenium-ui"
+
+<Card>
+  <CardHeader>
+    <CardTitle>Title</CardTitle>
+    <CardDescription>Description</CardDescription>
+  </CardHeader>
+  <CardContent>Content</CardContent>
+  <CardFooter>Actions</CardFooter>
+</Card>
+```
+
+## Examples
+
+### Header with badge
+
+Parts are plain elements, so put anything inside `CardHeader`. Every part is optional.
+
+<Preview name="card/header-badge" />
+
+### CardLink
+
+`CardLink` is a clickable card for external links. It always opens in a new tab (`target="_blank"`) and shows an external-link icon.
+
+<Preview name="card/link" />
+
+## API Reference
+
+Every Card part is a thin wrapper that forwards its ref, accepts `className` (merged with the default classes) and passes all other props to the underlying element.
+
+| Part | Element | Notes |
+| --- | --- | --- |
+| `Card` | `div` | Flex column container with padding and a subtle elevated background. |
+| `CardHeader` | `div` | Stacks the title and description. |
+| `CardTitle` | `h3` | Subheading text style. |
+| `CardDescription` | `p` | Secondary-colored body text. |
+| `CardContent` | `div` | Body text. |
+| `CardFooter` | `div` | Wrapping row for actions. |
+
+<PropsTable title="CardLink" rows={[
+  { name: "title", type: "string", required: true, description: "Heading text, rendered in an `h4`." },
+  { name: "desc", type: "string", required: true, description: "Description text." },
+  { name: "href", type: "string", required: true, description: "Link target. Removed while `disabled`." },
+  { name: "disabled", type: "boolean", description: "Disables the link: no `href`, removed from the tab order, `aria-disabled` set." },
+  { name: "ringColor", type: "ThemeColor", description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string", description: "Merged with the component's classes." },
+]} />
+
+Other anchor attributes (such as `rel` or `target`) are passed through and override the defaults.

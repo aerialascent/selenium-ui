@@ -1,0 +1,71 @@
+<Preview name="button/basic" />
+
+## Usage
+
+```tsx
+import { Button } from "selenium-ui"
+
+<Button primary onClick={() => save()}>
+  Save
+</Button>
+```
+
+## Examples
+
+### Variants
+
+`primary` fills the button with the accent color, `transparent` removes the resting background. The two are mutually exclusive.
+
+<Preview name="button/variants" />
+
+### Colors
+
+`color` accepts any `ThemeColor`. `default` and `primary` use the standard and accent styles.
+
+<Preview name="button/colors" />
+
+### Icons
+
+Icons placed inside a button are sized automatically. Use `circle` for a square icon-only button (give it an `aria-label`) and `selected` for a persistent pressed look.
+
+<Preview name="button/icons" />
+
+### Card
+
+`card` switches to a roomy layout for a title, description and icons, useful for list-style actions.
+
+<Preview name="button/card" />
+
+### Disabled
+
+<Preview name="button/disabled" />
+
+### As a link
+
+Use `render` to render another element. Set `nativeButton={false}` when it is not a `<button>`.
+
+<Preview name="button/as-link" />
+
+### Focus ring
+
+`ringColor` recolors the keyboard focus ring. Press Tab to see it.
+
+<Preview name="button/ring" />
+
+## API Reference
+
+<PropsTable title="Button" from={{ label: "Button", href: "https://base-ui.com/react/components/button#root" }} rows={[
+  { name: "primary", type: "boolean", default: "false", description: "Accent-filled button. Cannot be combined with `transparent`." },
+  { name: "transparent", type: "boolean", default: "false", description: "No resting background. Cannot be combined with `primary`." },
+  { name: "color", type: "ThemeColor", default: '"default"', description: "Color scheme. `primary` behaves like the `primary` prop." },
+  { name: "card", type: "boolean", default: "false", description: "Card layout for titled, multi-line content." },
+  { name: "selected", type: "boolean", default: "false", description: "Shows the selected (pressed) style." },
+  { name: "circle", type: "boolean", default: "false", description: "Fixed 38px square, centered content, fully rounded." },
+  { name: "type", type: '"button" | "submit" | "reset"', default: '"button"', description: "Native button type." },
+  { name: "ringColor", type: "ThemeColor", description: "Color of the keyboard focus ring. See Focus ring." },
+  { name: "className", type: "string", description: "Merged with the component's classes." },
+]} />
+
+## Accessibility
+
+Built on Base UI's `Button`: it handles `disabled` and keyboard activation (Enter and Space), including when rendered as a non-button element. Icon-only buttons need an `aria-label`.

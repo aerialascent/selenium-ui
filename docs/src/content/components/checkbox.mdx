@@ -1,0 +1,74 @@
+<Preview name="checkbox/basic" />
+
+## Usage
+
+```tsx
+import { Checkbox, CheckboxGroup } from "selenium-ui"
+
+<Checkbox defaultChecked>Accept terms</Checkbox>
+
+<CheckboxGroup defaultValue={["a"]} aria-label="Options">
+  <Checkbox value="a">A</Checkbox>
+  <Checkbox value="b">B</Checkbox>
+</CheckboxGroup>
+```
+
+## Examples
+
+### Controlled
+
+<Preview name="checkbox/controlled" />
+
+### Without a label
+
+A checkbox with no children must be named with `aria-label` or `aria-labelledby`.
+
+<Preview name="checkbox/no-label" />
+
+### Disabled
+
+<Preview name="checkbox/disabled" />
+
+### Colors
+
+`color` sets the checked background.
+
+<Preview name="checkbox/colors" />
+
+### CheckboxGroup
+
+`CheckboxGroup` tracks the checked values of the `Checkbox` children that have a `value`.
+
+<Preview name="checkbox/group" />
+
+### Controlled group
+
+<Preview name="checkbox/group-controlled" />
+
+### Group color
+
+A group `color` applies to every child checkbox, unless a checkbox sets its own.
+
+<Preview name="checkbox/group-color" />
+
+## API Reference
+
+<PropsTable title="Checkbox" from={{ label: "Checkbox.Root", href: "https://base-ui.com/react/components/checkbox#root" }} rows={[
+  { name: "color", type: "ThemeColor", default: '"primary" (or the group color)', description: "Background of the checked control." },
+  { name: "children", type: "ReactNode", description: "Label content. Without it, `aria-label` or `aria-labelledby` is required." },
+  { name: "className", type: "string", description: "Applied to the wrapping `label` element." },
+  { name: "controlClassName", type: "string | function", description: "Applied to the checkbox control itself. Accepts a state function like Base UI's `className`." },
+  { name: "ringColor", type: "ThemeColor", description: "Color of the keyboard focus ring." },
+]} />
+
+The `render` and `children`-as-function props of the Base UI part are not supported.
+
+<PropsTable title="CheckboxGroup" from={{ label: "CheckboxGroup", href: "https://base-ui.com/react/components/checkbox-group" }} rows={[
+  { name: "color", type: "ThemeColor", description: "Default color for child checkboxes that do not set their own." },
+  { name: "ringColor", type: "ThemeColor", description: "Focus ring color for the group's checkboxes." },
+  { name: "className", type: "string | function", description: "Merged with the group's vertical flex layout." },
+]} />
+
+## Accessibility
+
+Built on Base UI: Space toggles the focused checkbox, and the label is clickable. Give each `CheckboxGroup` an `aria-label`.
