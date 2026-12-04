@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useState, type AnchorHTMLAttributes } from "react"
 import { cn } from "../lib/cx"
 import { buttonColors, type ThemeColor } from "../lib/colors"
+import { ringColorClass, type RingProps } from "../lib/styles/ring"
 import { buttonStyles, customButtonColor } from "../lib/styles/button"
 
 export type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "color"> & {
@@ -8,7 +9,7 @@ export type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "color"> &
   button?: boolean
   primary?: boolean
   color?: ThemeColor
-}
+} & RingProps
 
 const isExternalHref = (href: string) => {
   try {
@@ -29,7 +30,7 @@ function useIsExternal(href: string) {
 }
 
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
-  { href, button = false, primary = false, color = "default", className, target, rel, children, ...rest },
+  { href, button = false, primary = false, color = "default", ringColor, className, target, rel, children, ...rest },
   ref
 ) {
   const external = useIsExternal(href)
@@ -41,7 +42,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
       href={href}
       target={external ? (target ?? "_blank") : undefined}
       rel={external ? (rel ?? "noopener noreferrer") : undefined}
-      className={cn(button && ["sl-button", buttonStyles, "w-fit", custom && buttonColors[custom]], className)}
+      className={cn(ringColorClass(ringColor), button && ["sl-button", buttonStyles, "w-fit", custom && buttonColors[custom]], className)}
       data-primary={(button && (primary || color === "primary")) || undefined}
       data-color={button ? custom : undefined}
       {...rest}

@@ -1,5 +1,6 @@
 import { forwardRef, type AnchorHTMLAttributes } from "react"
 import { cn } from "../lib/cx"
+import { ringColorClass, type RingProps } from "../lib/styles/ring"
 import { buttonStyles } from "../lib/styles/button"
 import { IconExternalLink } from "./icons"
 
@@ -11,16 +12,16 @@ export type CardLinkProps = Omit<
   desc: string
   href: string
   disabled?: boolean
-}
+} & RingProps
 
 export const CardLink = forwardRef<HTMLAnchorElement, CardLinkProps>(function CardLink(
-  { title, desc, href, disabled, className, ...rest },
+  { title, desc, href, disabled, ringColor, className, ...rest },
   ref
 ) {
   return (
     <a
       ref={ref}
-      className={cn("sl-button", buttonStyles, "items-start", className)}
+      className={cn("sl-button", buttonStyles, "items-start", ringColorClass(ringColor), className)}
       data-card=""
       data-disabled={disabled || undefined}
       href={disabled ? undefined : href}

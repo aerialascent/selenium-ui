@@ -1,20 +1,21 @@
 import * as React from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cx } from "../lib/cx"
+import { ringColorClass, type RingProps } from "../lib/styles/ring"
 
-export type TabsProps = TabsPrimitive.Root.Props
+export type TabsProps = TabsPrimitive.Root.Props & RingProps
 export type TabsListProps = TabsPrimitive.List.Props
 export type TabsTabProps = TabsPrimitive.Tab.Props
 export type TabsPanelProps = TabsPrimitive.Panel.Props
 
 export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
-  { className, ...props },
+  { className, ringColor, ...props },
   ref
 ) {
   return (
     <TabsPrimitive.Root
       ref={ref}
-      className={cx("flex flex-col data-[orientation=vertical]:flex-row", className)}
+      className={cx(["flex flex-col data-[orientation=vertical]:flex-row", ringColorClass(ringColor)], className)}
       {...props}
     />
   )

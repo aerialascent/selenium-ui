@@ -2,7 +2,8 @@ import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn, cx } from "../lib/cx"
 import { fieldAccessory, fieldBox } from "../lib/styles/field"
-import { overlayTransition } from "../lib/styles/surface"
+import { ringColorClass, type RingProps } from "../lib/styles/ring"
+import { selectItem, selectPopup, selectTrigger } from "../lib/styles/select"
 import { IconCheck, IconChevronDown } from "./icons"
 
 export type DropdownOption = {
@@ -43,18 +44,8 @@ export type DropdownProps = Omit<
     defaultValue?: string
     onValueChange?: (value: string) => void
     width?: string
-  } & DropdownContentProps
-
-const dropdownTrigger =
-  "sl-dropdown group/field relative w-fit max-w-full min-h-[40px] cursor-pointer select-none gap-[9px] px-[16px] text-[16px] font-medium leading-[122%] [--input-icon-size:18px] [font-family:inherit] data-[popup-open]:bg-elevated-10 data-[placeholder]:text-tertiary"
-
-const dropdownPopup = cn(
-  "min-w-[var(--anchor-width)] origin-[var(--transform-origin)] rounded-mid bg-surface p-[4px] text-primary shadow-tooltip",
-  overlayTransition
-)
-
-const dropdownItem =
-  "flex min-h-[38px] cursor-pointer select-none items-center justify-between gap-[12px] rounded-[8px] px-[12px] text-[16px] leading-[122%] outline-none data-[highlighted]:bg-elevated-10 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
+  } & RingProps &
+  DropdownContentProps
 
 type DropdownItemEntry = { value: string; label: React.ReactNode }
 
@@ -83,6 +74,7 @@ export const Dropdown = React.forwardRef<HTMLButtonElement, DropdownProps>(funct
     onOpenChange,
     form,
     width,
+    ringColor,
     options,
     placeholder,
     children,
@@ -114,7 +106,7 @@ export const Dropdown = React.forwardRef<HTMLButtonElement, DropdownProps>(funct
     >
       <SelectPrimitive.Trigger
         ref={ref}
-        className={cn(dropdownTrigger, fieldBox, className)}
+        className={cn(selectTrigger, fieldBox, ringColorClass(ringColor), className)}
         style={{ width, ...style }}
         {...rest}
       >
@@ -128,7 +120,7 @@ export const Dropdown = React.forwardRef<HTMLButtonElement, DropdownProps>(funct
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>
         <SelectPrimitive.Positioner sideOffset={6} alignItemWithTrigger={false} className="z-50 outline-none">
-          <SelectPrimitive.Popup className={dropdownPopup}>
+          <SelectPrimitive.Popup className={selectPopup}>
             <SelectPrimitive.List className="max-h-[var(--available-height)] overflow-y-auto outline-none">
               {options?.length
                 ? options.map((option) => (
@@ -154,7 +146,7 @@ export const DropdownItem = React.forwardRef<HTMLElement, DropdownItemProps>(fun
   ref
 ) {
   return (
-    <SelectPrimitive.Item ref={ref} className={cx(dropdownItem, className)} {...rest}>
+    <SelectPrimitive.Item ref={ref} className={cx(selectItem, className)} {...rest}>
       <SelectPrimitive.ItemText className="min-w-0 flex-1 truncate">{children}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="inline-flex flex-none items-center justify-center [&_svg]:size-[16px] [&_svg]:[stroke-width:1.8px]">
         <IconCheck />

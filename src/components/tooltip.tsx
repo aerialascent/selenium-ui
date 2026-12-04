@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
-import { overlaySurface } from "../lib/styles/surface"
+import { glassSurface, overlaySurface } from "../lib/styles/surface"
 import { cn } from "../lib/cx"
 
 export type TooltipProps = {
@@ -12,7 +12,8 @@ export type TooltipProps = {
 const triggerClasses = "relative flex h-fit w-fit gap-[var(--sl-gap-1)]"
 const popupClasses = cn(
   overlaySurface,
-  "origin-top-left whitespace-pre rounded-[12px] rounded-tl-[4px] bg-tooltip px-[12px] py-[10px] text-[14px] leading-[120%] text-pretty transition-[scale,opacity] duration-150 data-[starting-style]:scale-[0.8] data-[starting-style]:opacity-0 data-[ending-style]:scale-[0.8] data-[ending-style]:opacity-0"
+  glassSurface,
+  "origin-top-left whitespace-pre rounded-[12px] rounded-tl-[4px] px-[12px] py-[10px] text-[14px] leading-[120%] text-pretty transition-[scale,opacity] duration-150 data-[starting-style]:scale-[0.8] data-[starting-style]:opacity-0 data-[ending-style]:scale-[0.8] data-[ending-style]:opacity-0"
 )
 
 export const TooltipProvider = TooltipPrimitive.Provider

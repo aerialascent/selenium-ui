@@ -2,6 +2,7 @@ import { forwardRef, type ReactNode } from "react"
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cn, cx } from "../lib/cx"
 import { checkedThumbColors, checkedTrackColors, type ThemeColor } from "../lib/colors"
+import { ringColorClass, type RingProps } from "../lib/styles/ring"
 import { buttonStyles } from "../lib/styles/button"
 
 type ToggleContentProps =
@@ -14,10 +15,11 @@ export type ToggleProps = Omit<
 > & {
   color?: ThemeColor
   onChange?: (checked: boolean) => void
-} & ToggleContentProps
+} & RingProps &
+  ToggleContentProps
 
 export const Toggle = forwardRef<HTMLElement, ToggleProps>(function Toggle(
-  { name, desc, children, onChange, color = "primary", className, ...rest },
+  { name, desc, children, onChange, color = "primary", ringColor, className, ...rest },
   ref
 ) {
   return (
@@ -25,7 +27,7 @@ export const Toggle = forwardRef<HTMLElement, ToggleProps>(function Toggle(
       ref={ref}
       nativeButton
       render={<button type="button" />}
-      className={cx(["sl-button group", buttonStyles], className)}
+      className={cx(["sl-button group", buttonStyles, ringColorClass(ringColor)], className)}
       data-card=""
       onCheckedChange={(checked) => onChange?.(checked)}
       {...rest}

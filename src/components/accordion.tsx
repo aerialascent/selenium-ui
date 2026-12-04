@@ -1,22 +1,23 @@
 import * as React from "react"
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 import { IconChevronDown } from "./icons"
-import { cn, cx } from "../lib/cx"
+import { cx } from "../lib/cx"
+import { ringColorClass, type RingProps } from "../lib/styles/ring"
 
-export type AccordionProps<Value = string> = AccordionPrimitive.Root.Props<Value>
+export type AccordionProps<Value = string> = AccordionPrimitive.Root.Props<Value> & RingProps
 export type AccordionItemProps = AccordionPrimitive.Item.Props
 export type AccordionHeaderProps = AccordionPrimitive.Header.Props
 export type AccordionTriggerProps = AccordionPrimitive.Trigger.Props
 export type AccordionPanelProps = AccordionPrimitive.Panel.Props
 
 function AccordionInner<Value = string>(
-  { className, ...props }: AccordionProps<Value>,
+  { className, ringColor, ...props }: AccordionProps<Value>,
   ref: React.ForwardedRef<HTMLDivElement>
 ) {
   return (
     <AccordionPrimitive.Root<Value>
       ref={ref}
-      className={cx("flex w-full flex-col", className)}
+      className={cx(["flex w-full flex-col", ringColorClass(ringColor)], className)}
       {...props}
     />
   )

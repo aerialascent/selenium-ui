@@ -2,18 +2,19 @@ import { forwardRef, type ForwardedRef, type ReactElement, type RefAttributes } 
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { cx } from "../lib/cx"
 import type { ThemeColor } from "../lib/colors"
+import { ringColorClass, type RingProps } from "../lib/styles/ring"
 import { GroupColorContext } from "../lib/group-color"
 
 export type RadioGroupProps<Value = string> = RadioGroupPrimitive.Props<Value> & {
   orientation?: "horizontal" | "vertical"
   color?: ThemeColor
-}
+} & RingProps
 
 const radioGroup =
   "flex gap-[var(--sl-gap-3)] data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-start"
 
 function RadioGroupInner<Value = string>(
-  { className, orientation = "vertical", color, ...rest }: RadioGroupProps<Value>,
+  { className, orientation = "vertical", color, ringColor, ...rest }: RadioGroupProps<Value>,
   ref: ForwardedRef<HTMLDivElement>
 ) {
   return (
@@ -22,7 +23,7 @@ function RadioGroupInner<Value = string>(
         ref={ref}
         aria-orientation={orientation}
         data-orientation={orientation}
-        className={cx(radioGroup, className)}
+        className={cx([radioGroup, ringColorClass(ringColor)], className)}
         {...rest}
       />
     </GroupColorContext.Provider>

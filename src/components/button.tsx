@@ -2,6 +2,7 @@ import { forwardRef } from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cx } from "../lib/cx"
 import { buttonColors, type ThemeColor } from "../lib/colors"
+import { ringColorClass, type RingProps } from "../lib/styles/ring"
 import { buttonStyles, customButtonColor } from "../lib/styles/button"
 
 type ButtonVariantProps =
@@ -14,7 +15,8 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "type"> & {
   selected?: boolean
   circle?: boolean
   color?: ThemeColor
-} & ButtonVariantProps
+} & RingProps &
+  ButtonVariantProps
 
 export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
   {
@@ -26,6 +28,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
     circle = false,
     transparent = false,
     color = "default",
+    ringColor,
     ...rest
   },
   ref
@@ -36,7 +39,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
     <ButtonPrimitive
       ref={ref}
       type={type}
-      className={cx(["sl-button", buttonStyles, custom && buttonColors[custom]], className)}
+      className={cx(["sl-button", buttonStyles, custom && buttonColors[custom], ringColorClass(ringColor)], className)}
       data-primary={primary || color === "primary" || undefined}
       data-color={custom}
       data-card={card || undefined}

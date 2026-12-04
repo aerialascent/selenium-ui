@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cn } from "../lib/cx"
+import { ringColorClass, type RingProps } from "../lib/styles/ring"
 import { fieldAccessory, fieldControlReset, fieldLabel } from "../lib/styles/field"
 
 type NativeInputProps = Omit<InputPrimitive.Props, "aria-label" | "className" | "size" | "width" | "render">
@@ -12,15 +13,15 @@ export type InputProps = NativeInputProps & {
   width?: string
   leading?: React.ReactNode
   trailing?: React.ReactNode
-}
+} & RingProps
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input(
-  { small = false, width, leading, trailing, className, "aria-label": ariaLabel, disabled, ...rest },
+  { small = false, ringColor, width, leading, trailing, className, "aria-label": ariaLabel, disabled, ...rest },
   ref
 ) {
   return (
     <label
-      className={cn(fieldLabel, className)}
+      className={cn(fieldLabel, ringColorClass(ringColor), className)}
       data-small={small || undefined}
       data-disabled={disabled || undefined}
       style={{ width }}

@@ -2,6 +2,7 @@ import { forwardRef, type ForwardedRef, type ReactElement, type RefAttributes } 
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import { cn, cx } from "../lib/cx"
 import { fillColors, ringColors, type ThemeColor } from "../lib/colors"
+import { ringColorClass, type RingProps } from "../lib/styles/ring"
 import { selectionContent } from "../lib/styles/selection"
 
 type SliderValueType = number | readonly number[]
@@ -12,7 +13,7 @@ export type SliderProps<Value extends SliderValueType = number> = Omit<
 > & {
   getThumbAriaLabel?: (index: number) => string
   color?: ThemeColor
-}
+} & RingProps
 
 export type SliderValueProps = SliderPrimitive.Value.Props
 
@@ -24,7 +25,7 @@ const sliderControl =
 const sliderTrack = "relative h-2 w-full select-none rounded-full bg-elevated-10"
 
 const sliderThumb =
-  "size-[22px] select-none rounded-full bg-sl-white outline-offset-[3px] ring-2 transition-transform duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary data-[dragging]:scale-[0.97]"
+  "size-[22px] select-none rounded-full bg-sl-white ring-2 transition-transform duration-200 has-[:focus-visible]:shadow-[0_0_0_6px_color-mix(in_srgb,var(--sl-ring,var(--sl-accent))_35%,transparent)] data-[dragging]:scale-[0.97]"
 
 function SliderInner<Value extends SliderValueType = number>(
   {
@@ -32,6 +33,7 @@ function SliderInner<Value extends SliderValueType = number>(
     children,
     getThumbAriaLabel,
     color = "primary",
+    ringColor,
     value,
     defaultValue,
     thumbAlignment = "edge",
@@ -49,7 +51,7 @@ function SliderInner<Value extends SliderValueType = number>(
       value={value}
       defaultValue={defaultValue}
       thumbAlignment={thumbAlignment}
-      className={cx(sliderRoot, className)}
+      className={cx([sliderRoot, ringColorClass(ringColor)], className)}
       {...rest}
     >
       <SliderPrimitive.Control className={sliderControl}>

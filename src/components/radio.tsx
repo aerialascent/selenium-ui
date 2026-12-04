@@ -2,6 +2,7 @@ import { forwardRef, useContext, type ForwardedRef, type ReactElement, type Reac
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { cn, cx } from "../lib/cx"
 import { checkedControlColors, type ThemeColor } from "../lib/colors"
+import { ringColorClass, type RingProps } from "../lib/styles/ring"
 import { GroupColorContext } from "../lib/group-color"
 import { selectionContent, selectionControl, selectionLabel } from "../lib/styles/selection"
 
@@ -13,19 +14,19 @@ export type RadioProps<Value = string> = Omit<
   controlClassName?: RadioPrimitive.Root.Props<Value>["className"]
   children?: ReactNode
   color?: ThemeColor
-}
+} & RingProps
 
 const radioIndicator =
   "size-[10px] rounded-full bg-current opacity-0 transition-opacity duration-200 data-[checked]:opacity-100"
 
 function RadioInner<Value = string>(
-  { className, controlClassName, color, children, ...rest }: RadioProps<Value>,
+  { className, controlClassName, color, ringColor, children, ...rest }: RadioProps<Value>,
   ref: ForwardedRef<HTMLSpanElement>
 ) {
   const groupColor = useContext(GroupColorContext)
 
   return (
-    <label className={cn(selectionLabel, className)}>
+    <label className={cn(selectionLabel, ringColorClass(ringColor), className)}>
       <RadioPrimitive.Root<Value>
         ref={ref}
         className={cx(

@@ -1,4 +1,5 @@
 import type { ThemeColor } from "../colors"
+import { focusRing } from "./ring"
 
 export type CustomButtonColor = Exclude<ThemeColor, "default" | "primary">
 
@@ -10,7 +11,7 @@ export const buttonBase = [
   "cursor-pointer select-none will-change-transform [-webkit-user-drag:none]",
   "transition-[background-color,scale,opacity,color] duration-200",
   "active:scale-[0.97]",
-  "focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary",
+  focusRing,
   "data-[circle]:size-[38px] data-[circle]:justify-center data-[circle]:p-0",
   "[&:not([data-card]):not([data-circle]):has(svg)]:ps-[14px]",
   "[&:is(:disabled,[data-disabled])]:pointer-events-none [&:is(:disabled,[data-disabled])]:text-tertiary!",

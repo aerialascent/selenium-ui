@@ -80,6 +80,13 @@ export function ButtonSection() {
           </Button>
         </Stack>
       </Example>
+      <Example label="ringColor (Tab to focus)">
+        {(["primary", "secondary", "success", "warning", "danger"] as const).map((ringColor) => (
+          <Button key={ringColor} ringColor={ringColor}>
+            {ringColor}
+          </Button>
+        ))}
+      </Example>
     </>
   )
 }

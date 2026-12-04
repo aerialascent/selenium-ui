@@ -1,7 +1,7 @@
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn, cx } from "../lib/cx"
-import { overlaySurface, overlayTransition } from "../lib/styles/surface"
+import { dialogBackdrop, dialogPopup, overlaySurface, overlayTransition } from "../lib/styles/surface"
 
 export type DialogProps<Payload = unknown> = DialogPrimitive.Root.Props<Payload>
 export type DialogTriggerProps<Payload = unknown> = DialogPrimitive.Trigger.Props<Payload>
@@ -19,13 +19,13 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
   function DialogContent({ className, children, ...props }, ref) {
     return (
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-black/30 backdrop-blur-[12px] transition-opacity duration-200 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 data-[ending-style]:duration-150" />
+        <DialogPrimitive.Backdrop className={dialogBackdrop} />
         <DialogPrimitive.Popup
           ref={ref}
           className={cx(
             [
               overlaySurface,
-              "fixed top-1/2 left-1/2 z-50 flex w-[min(28rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 overflow-y-auto rounded-card p-6",
+              dialogPopup,
               overlayTransition,
             ],
             className

@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Field as FieldPrimitive } from "@base-ui/react/field"
 import { cx } from "../lib/cx"
+import { ringColorClass, type RingProps } from "../lib/styles/ring"
 import { fieldBox, fieldControlText, fieldInset, fieldInvalid, fieldSizing } from "../lib/styles/field"
 
 export type FieldProps = FieldPrimitive.Root.Props
@@ -62,17 +63,17 @@ export const FieldError = React.forwardRef<HTMLDivElement, FieldErrorProps>(func
   )
 })
 
-export type FieldControlProps = FieldPrimitive.Control.Props & { small?: boolean }
+export type FieldControlProps = FieldPrimitive.Control.Props & { small?: boolean } & RingProps
 
 export const FieldControl = React.forwardRef<HTMLInputElement, FieldControlProps>(function FieldControl(
-  { className, small = false, ...rest },
+  { className, small = false, ringColor, ...rest },
   ref
 ) {
   return (
     <FieldPrimitive.Control
       ref={ref}
       data-small={small || undefined}
-      className={cx(["w-full", fieldBox, fieldSizing, fieldInset, fieldControlText, fieldInvalid], className)}
+      className={cx(["w-full", fieldBox, fieldSizing, fieldInset, fieldControlText, fieldInvalid, ringColorClass(ringColor)], className)}
       {...rest}
     />
   )

@@ -1,7 +1,7 @@
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { cx } from "../lib/cx"
-import { overlaySurface, overlayTransition } from "../lib/styles/surface"
+import { glassSurface, overlaySurface, overlayTransition } from "../lib/styles/surface"
 
 type PositionerProps = PopoverPrimitive.Positioner.Props
 
@@ -48,6 +48,7 @@ export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentPro
           sideOffset={sideOffset}
           alignOffset={alignOffset}
           collisionPadding={collisionPadding}
+          arrowPadding={34}
           anchor={anchor}
           className="z-50"
         >
@@ -56,8 +57,12 @@ export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentPro
             className={cx(
               [
                 overlaySurface,
+                glassSurface,
                 overlayTransition,
                 "flex w-max max-w-[min(20rem,var(--available-width))] origin-[var(--transform-origin)] flex-col gap-2 rounded-card p-4",
+                // An outline paints above children and would cross the arrow's base; an inset shadow paints below it.
+                arrow &&
+                  "outline-none shadow-[inset_0_0_0_1.5px_var(--sl-elevated-10),4px_4px_10px_0_var(--sl-tooltip-shadow)]",
               ],
               className
             )}
@@ -72,7 +77,7 @@ export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentPro
                   fill="none"
                   className="overflow-visible"
                 >
-                  <path d="M0 10 L8.6 1.4 Q10 0 11.4 1.4 L20 10 Z" className="fill-surface" />
+                  <path d="M0 10 L8.6 1.4 Q10 0 11.4 1.4 L20 10 Z" className="fill-tooltip/60" />
                   <path
                     d="M0 10 L8.6 1.4 Q10 0 11.4 1.4 L20 10"
                     className="stroke-elevated-10 stroke-[1.5px]"
