@@ -1,0 +1,47 @@
+<Preview name="toggle/basic" />
+
+## Usage
+
+`Toggle` is a card-style button with a switch inside. Use `name` and `desc` for the default layout, or pass children for custom content.
+
+```tsx
+import { Toggle } from "selenium-ui"
+
+<Toggle name="Wi-Fi" desc="Connect to nearby networks" defaultChecked />
+```
+
+## Examples
+
+### Controlled
+
+`onChange` receives the new boolean value.
+
+<Preview name="toggle/controlled" />
+
+### Colors
+
+<Preview name="toggle/colors" />
+
+### Disabled
+
+<Preview name="toggle/disabled" />
+
+### Custom content
+
+Pass children instead of `name` and `desc`.
+
+<Preview name="toggle/custom-content" />
+
+## API Reference
+
+<PropsTable title="Toggle" from={{ label: "Switch.Root", href: "https://base-ui.com/react/components/switch#root" }} rows={[
+  { name: "name", type: "string", description: "Heading text. Required when no children are passed." },
+  { name: "desc", type: "string", description: "Description text under the heading. Only with `name`." },
+  { name: "children", type: "ReactNode", description: "Custom content, replacing `name` and `desc`." },
+  { name: "color", type: "ThemeColor", default: '"primary"', description: "Track color when checked." },
+  { name: "onChange", type: "(checked: boolean) => void", description: "Called when the checked state changes (replaces `onCheckedChange`)." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string | (state) => string", description: "Merged with the card button styles." },
+]} />
+
+`name` is not forwarded as a form field name; it is the visible heading. `checked`, `defaultChecked` and `disabled` come from Base UI.

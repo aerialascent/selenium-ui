@@ -1,0 +1,49 @@
+<Preview name="tooltip/basic" />
+
+## Usage
+
+`Tooltip` takes the element to hover as `anchor` and the hint as `content`. Wrap your app in `TooltipProvider` so tooltips share open delays (already present on this site).
+
+```tsx
+import { Button, Tooltip, TooltipProvider } from "selenium-ui"
+
+<TooltipProvider>
+  <Tooltip anchor={<Button>Hover me</Button>} content="Hint text" />
+</TooltipProvider>
+```
+
+## Examples
+
+### Multi-line
+
+Line breaks in string content are preserved.
+
+<Preview name="tooltip/multiline" />
+
+### Icon button
+
+Anchor an icon-only button to explain it.
+
+<Preview name="tooltip/icon" />
+
+### Rich content
+
+`content` accepts any node.
+
+<Preview name="tooltip/rich" />
+
+## API Reference
+
+<PropsTable title="Tooltip" rows={[
+  { name: "anchor", type: "ReactNode", required: true, description: "The element that triggers the tooltip. Wrapped in a div." },
+  { name: "content", type: "ReactNode", required: true, description: "Tooltip contents." },
+  { name: "id", type: "string", description: "Id for the popup, e.g. for `aria-describedby`." },
+]} />
+
+The tooltip opens immediately on hover or focus, and follows the cursor below and to the right.
+
+<PropsTable title="TooltipProvider" from={{ label: "Tooltip.Provider", href: "https://base-ui.com/react/components/tooltip#provider" }} rows={[]} />
+
+## Accessibility
+
+Tooltips are for supplementary text only; do not put interactive content or essential information in them.

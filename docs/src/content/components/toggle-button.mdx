@@ -1,0 +1,73 @@
+<Preview name="toggle-button/basic" />
+
+## Usage
+
+```tsx
+import { ToggleButton, ToggleButtonGroup } from "selenium-ui"
+
+<ToggleButton>Bold</ToggleButton>
+
+<ToggleButtonGroup defaultValue={["left"]} aria-label="Alignment">
+  <ToggleButton value="left">Left</ToggleButton>
+  <ToggleButton value="right">Right</ToggleButton>
+</ToggleButtonGroup>
+```
+
+## Examples
+
+### States
+
+<Preview name="toggle-button/states" />
+
+### With icons
+
+`circle` makes a round icon-only button; give it an `aria-label`.
+
+<Preview name="toggle-button/icons" />
+
+### Colors
+
+`color` sets the pressed color.
+
+<Preview name="toggle-button/colors" />
+
+### Controlled
+
+<Preview name="toggle-button/controlled" />
+
+### Group
+
+A group holds an array of pressed values. By default only one can be pressed.
+
+<Preview name="toggle-button/group" />
+
+### Multiple
+
+Add `multiple` to allow several pressed buttons.
+
+<Preview name="toggle-button/group-multiple" />
+
+### Vertical
+
+<Preview name="toggle-button/group-vertical" />
+
+## API Reference
+
+<PropsTable title="ToggleButton" from={{ label: "Toggle", href: "https://base-ui.com/react/components/toggle#root" }} rows={[
+  { name: "color", type: "ThemeColor", default: '"default"', description: "Pressed color. Inside a group, defaults to the group's color." },
+  { name: "circle", type: "boolean", description: "Render as a round, icon-sized button." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string | (state) => string", description: "Merged with the default button styles." },
+]} />
+
+<PropsTable title="ToggleButtonGroup" from={{ label: "ToggleGroup", href: "https://base-ui.com/react/components/toggle-group#root" }} rows={[
+  { name: "color", type: "ThemeColor", default: '"default"', description: "Pressed color for every ToggleButton in the group." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string | (state) => string", description: "Merged with the default group styles." },
+]} />
+
+Base UI’s `value` / `defaultValue` (string arrays), `onValueChange`, `multiple`, `disabled` and `orientation` are supported on the group.
+
+## Accessibility
+
+Label the group with `aria-label` or `aria-labelledby`. Icon-only buttons need an `aria-label`.

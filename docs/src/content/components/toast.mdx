@@ -1,0 +1,69 @@
+<Preview name="toast/basic" />
+
+## Usage
+
+Render `ToastProvider` once near the root, with a `Toaster` inside it. Then call `useToast` anywhere below the provider.
+
+```tsx
+import { Button, ToastProvider, Toaster, useToast } from "selenium-ui"
+
+function App() {
+  return (
+    <ToastProvider>
+      <Page />
+      <Toaster />
+    </ToastProvider>
+  )
+}
+
+function Page() {
+  const toast = useToast()
+  return (
+    <Button onClick={() => toast.add({ title: "Saved", description: "All changes stored." })}>
+      Save
+    </Button>
+  )
+}
+```
+
+This docs site already provides both, so the demos below only call `useToast`.
+
+## Examples
+
+### Title only
+
+<Preview name="toast/title-only" />
+
+### Sticky toast
+
+Set `timeout: 0` to keep a toast until it is closed. `toast.close()` with no argument closes all toasts.
+
+<Preview name="toast/sticky" />
+
+### Promise
+
+`toast.promise` shows a loading toast and updates it on success or failure.
+
+<Preview name="toast/promise" />
+
+## API Reference
+
+<PropsTable title="ToastProvider" from={{ label: "Toast.Provider", href: "https://base-ui.com/react/components/toast#provider" }} rows={[]} />
+
+<PropsTable title="Toaster" from={{ label: "Toast.Viewport", href: "https://base-ui.com/react/components/toast#viewport" }} rows={[
+  { name: "className", type: "string | (state) => string", description: "Merged with the default fixed bottom-right positioning." },
+]} />
+
+`Toaster` renders the stacked toasts (title, description and a close button) in a portal.
+
+<PropsTable title="useToast" from={{ label: "Toast.useToastManager", href: "https://base-ui.com/react/components/toast#usetoastmanager" }} rows={[
+  { name: "toasts", type: "Toast[]", description: "The current toasts." },
+  { name: "add", type: "(options) => string", description: "Add a toast with `title`, `description`, `timeout` and more. Returns its id." },
+  { name: "close", type: "(id?: string) => void", description: "Close one toast, or all when no id is given." },
+  { name: "update", type: "(id, options) => void", description: "Update an existing toast." },
+  { name: "promise", type: "(promise, options) => Promise", description: "Toast that tracks a promise through loading, success and error states." },
+]} />
+
+## Accessibility
+
+Toasts are announced to assistive tech by Base UI, and the viewport can be reached with `F6`. Toasts pause their timers while hovered or focused and can be swiped away.
