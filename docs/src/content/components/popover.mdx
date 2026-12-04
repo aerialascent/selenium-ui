@@ -1,0 +1,78 @@
+<Preview name="popover/basic" height="h-[260px]" />
+
+## Usage
+
+```tsx
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "selenium-ui"
+
+<Popover>
+  <PopoverTrigger>Open</PopoverTrigger>
+  <PopoverContent>
+    <PopoverTitle>Title</PopoverTitle>
+    <PopoverDescription>Description</PopoverDescription>
+    <PopoverClose>Close</PopoverClose>
+  </PopoverContent>
+</Popover>
+```
+
+`PopoverContent` renders the portal, positioner and popup for you. To use a library component as the trigger, pass it to `render`: `<PopoverTrigger render={<Button />}>`.
+
+## Examples
+
+### Arrow
+
+Set `arrow` to show an arrow pointing at the trigger.
+
+<Preview name="popover/arrow" height="h-[260px]" />
+
+### Placement
+
+Choose the `side` and `align` of the popup. It flips when there is no room.
+
+<Preview name="popover/placement" height="h-[360px]" />
+
+### Controlled
+
+Control the open state with `open` and `onOpenChange`, and close from inside with `PopoverClose`.
+
+<Preview name="popover/controlled" height="h-[300px]" />
+
+### With a form
+
+Popovers can hold interactive content; focus moves into the popup when it opens.
+
+<Preview name="popover/form" height="h-[320px]" />
+
+## API Reference
+
+<PropsTable title="Popover" from={{ label: "Popover.Root", href: "https://base-ui.com/react/components/popover#root" }} rows={[]} />
+
+<PropsTable title="PopoverTrigger" from={{ label: "Popover.Trigger", href: "https://base-ui.com/react/components/popover#trigger" }} rows={[]} />
+
+<PropsTable title="PopoverContent" from={{ label: "Popover.Popup", href: "https://base-ui.com/react/components/popover#popup" }} rows={[
+  { name: "side", type: '"top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"', description: "Which side of the anchor to place the popup on." },
+  { name: "align", type: '"start" | "center" | "end"', description: "Alignment against the anchor." },
+  { name: "sideOffset", type: "number", default: "8", description: "Distance from the anchor in pixels." },
+  { name: "alignOffset", type: "number", description: "Offset along the alignment axis." },
+  { name: "collisionPadding", type: "number | Padding", description: "Padding kept from the viewport edges." },
+  { name: "anchor", type: "Element | RefObject | null", description: "Element to anchor to instead of the trigger." },
+  { name: "arrow", type: "boolean", default: "false", description: "Show an arrow pointing at the anchor." },
+  { name: "className", type: "string | (state) => string", description: "Class name for the popup." },
+]} />
+
+<PropsTable title="PopoverTitle" from={{ label: "Popover.Title", href: "https://base-ui.com/react/components/popover#title" }} rows={[]} />
+
+<PropsTable title="PopoverDescription" from={{ label: "Popover.Description", href: "https://base-ui.com/react/components/popover#description" }} rows={[]} />
+
+<PropsTable title="PopoverClose" from={{ label: "Popover.Close", href: "https://base-ui.com/react/components/popover#close" }} rows={[]} />
+
+## Accessibility
+
+`PopoverTitle` and `PopoverDescription` label the popup, so include them. <kbd>Escape</kbd> and outside clicks close it, and the trigger toggles it with <kbd>Enter</kbd> or <kbd>Space</kbd>.

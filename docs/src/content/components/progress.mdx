@@ -1,0 +1,47 @@
+<Preview name="progress/basic" />
+
+## Usage
+
+```tsx
+import { Progress } from "selenium-ui"
+
+<Progress value={60} label="Upload progress" />
+```
+
+## Examples
+
+### Colors
+
+The `color` prop sets the indicator color.
+
+<Preview name="progress/colors" />
+
+### Indeterminate
+
+Pass `value={null}` when the amount of work is unknown.
+
+<Preview name="progress/indeterminate" />
+
+### Updating value
+
+<Preview name="progress/animated" />
+
+### Custom track and indicator
+
+Use `trackClassName` and `indicatorClassName` to restyle the parts.
+
+<Preview name="progress/custom" />
+
+## API Reference
+
+<PropsTable title="Progress" from={{ label: "Progress.Root", href: "https://base-ui.com/react/components/progress#root" }} rows={[
+  { name: "label", type: "string", description: "Accessible name, applied as `aria-label`." },
+  { name: "color", type: "ThemeColor", default: '"primary"', description: "Indicator fill color." },
+  { name: "trackClassName", type: "string", description: "Class name merged into the track." },
+  { name: "indicatorClassName", type: "string", description: "Class name merged into the indicator." },
+  { name: "className", type: "string | (state) => string", description: "Class name for the root element." },
+]} />
+
+## Accessibility
+
+Always set `label` (or `aria-labelledby`) so the progress bar has an accessible name.

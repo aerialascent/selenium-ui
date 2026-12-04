@@ -1,0 +1,100 @@
+<Preview name="pagination/basic" />
+
+## Usage
+
+```tsx
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "selenium-ui"
+
+<Pagination>
+  <PaginationContent>
+    <PaginationItem>
+      <PaginationPrevious href="#" />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="#" isActive>1</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationEllipsis />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationNext href="#" />
+    </PaginationItem>
+  </PaginationContent>
+</Pagination>
+```
+
+`Pagination` is presentational: it renders a `nav` of links and holds no page state. Wire `href` or `onClick` to your router or state.
+
+## Examples
+
+### Controlled
+
+`getPaginationRange(page, total, siblings?)` returns the page numbers to render, with `"start-ellipsis"` and `"end-ellipsis"` placeholders. The first and last page are always present and the output length stays constant as the window moves.
+
+<Preview name="pagination/controlled" />
+
+### Disabled
+
+A disabled link drops its `href`, is removed from the tab order and ignores clicks.
+
+<Preview name="pagination/disabled" />
+
+### Custom labels
+
+`PaginationPrevious` and `PaginationNext` accept children to replace the default text.
+
+<Preview name="pagination/simple" />
+
+### Focus ring color
+
+<Preview name="pagination/ring-color" />
+
+## API Reference
+
+<PropsTable title="Pagination" rows={[
+  { name: "className", type: "string", description: "Class name for the `nav` element. It renders with `aria-label=\"Pagination\"`." },
+]} />
+
+<PropsTable title="PaginationContent" rows={[
+  { name: "className", type: "string", description: "Class name for the `ul` element." },
+]} />
+
+<PropsTable title="PaginationItem" rows={[
+  { name: "...props", type: "ComponentProps<\"li\">", description: "Renders a plain `li`." },
+]} />
+
+<PropsTable title="PaginationLink" rows={[
+  { name: "isActive", type: "boolean", default: "false", description: "Marks the current page: selected style and `aria-current=\"page\"`." },
+  { name: "disabled", type: "boolean", default: "false", description: "Removes `href`, sets `aria-disabled` and prevents clicks." },
+  { name: "size", type: '"default" | "icon"', default: '"icon"', description: "`icon` is a 38px circle for page numbers; `default` fits the content." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string", description: "Class name for the `a` element." },
+]} />
+
+<PropsTable title="PaginationPrevious / PaginationNext" rows={[
+  { name: "children", type: "ReactNode", default: '"Previous" / "Next"', description: "Label next to the arrow icon." },
+  { name: "...props", type: "PaginationLinkProps", description: "Same props as `PaginationLink`, with `size=\"default\"` and an `aria-label` of \"Go to previous page\" / \"Go to next page\"." },
+]} />
+
+<PropsTable title="PaginationEllipsis" rows={[
+  { name: "className", type: "string", description: "Class name for the `span`. It includes a screen-reader-only \"More pages\" label." },
+]} />
+
+<PropsTable title="getPaginationRange(page, total, siblings?)" rows={[
+  { name: "page", type: "number", required: true, description: "Current page, 1-based." },
+  { name: "total", type: "number", required: true, description: "Total number of pages." },
+  { name: "siblings", type: "number", default: "1", description: "Pages shown on each side of the current page." },
+  { name: "returns", type: 'Array<number | "start-ellipsis" | "end-ellipsis">', description: "Items to render, in order." },
+]} />
+
+## Accessibility
+
+The root is a `nav` labelled "Pagination" (override with `aria-label`). The active link has `aria-current="page"`.

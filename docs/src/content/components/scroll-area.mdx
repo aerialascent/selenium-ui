@@ -1,0 +1,38 @@
+<Preview name="scroll-area/basic" />
+
+## Usage
+
+```tsx
+import { ScrollArea } from "selenium-ui"
+
+<ScrollArea className="h-56 w-64">
+  {/* long content */}
+</ScrollArea>
+```
+
+Constrain the size of the root (for example with `h-56 w-64`) so the content overflows. The scrollbars fade in on hover or while scrolling.
+
+## Examples
+
+### Horizontal
+
+<Preview name="scroll-area/horizontal" />
+
+### Both directions
+
+With `scrollbars="both"` a corner is rendered where the bars meet.
+
+<Preview name="scroll-area/both" />
+
+## API Reference
+
+<PropsTable title="ScrollArea" from={{ label: "ScrollArea.Root", href: "https://base-ui.com/react/components/scroll-area#root" }} rows={[
+  { name: "scrollbars", type: '"vertical" | "horizontal" | "both"', default: '"vertical"', description: "Which scrollbars to render." },
+  { name: "viewportClassName", type: "string", description: "Class name for the scrolling viewport." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring on the viewport." },
+  { name: "className", type: "string | (state) => string", description: "Class name for the root element." },
+]} />
+
+## Accessibility
+
+The viewport is focusable and shows a focus ring, so keyboard users can scroll it with the arrow, <kbd>PageUp</kbd>/<kbd>PageDown</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> keys.

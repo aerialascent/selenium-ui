@@ -1,0 +1,64 @@
+<Preview name="radio/basic" />
+
+## Usage
+
+```tsx
+import { Radio, RadioGroup } from "selenium-ui"
+
+<RadioGroup defaultValue="comfortable" aria-label="Density">
+  <Radio value="default">Default</Radio>
+  <Radio value="comfortable">Comfortable</Radio>
+</RadioGroup>
+```
+
+`Radio` renders its own `label`, so its children are the visible label text.
+
+## Examples
+
+### Horizontal
+
+<Preview name="radio/horizontal" />
+
+### Controlled
+
+<Preview name="radio/controlled" />
+
+### Colors
+
+Set `color` on the group to color every radio in it, or on a single `Radio` to override.
+
+<Preview name="radio/colors" />
+
+### Disabled
+
+Disable a single radio, or the whole group.
+
+<Preview name="radio/disabled" />
+
+### Form
+
+Give the group a `name` to submit its value with a form.
+
+<Preview name="radio/form" />
+
+## API Reference
+
+<PropsTable title="RadioGroup" from={{ label: "RadioGroup", href: "https://base-ui.com/react/components/radio#group" }} rows={[
+  { name: "orientation", type: '"horizontal" | "vertical"', default: '"vertical"', description: "Layout direction of the radios." },
+  { name: "color", type: "ThemeColor", default: '"primary"', description: "Color of the checked radios in the group." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string | (state) => string", description: "Class name for the group." },
+]} />
+
+<PropsTable title="Radio" from={{ label: "Radio.Root", href: "https://base-ui.com/react/components/radio#root" }} rows={[
+  { name: "value", type: "Value", required: true, description: "Value of this radio within its group." },
+  { name: "children", type: "ReactNode", description: "Label content, rendered next to the control." },
+  { name: "color", type: "ThemeColor", description: "Checked color. Defaults to the group's `color`, then `primary`." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string", description: "Class name for the wrapping `label`." },
+  { name: "controlClassName", type: "string | (state) => string", description: "Class name for the radio control itself." },
+]} />
+
+## Accessibility
+
+Give the group an `aria-label` (or `aria-labelledby`). Within a group, <kbd>Tab</kbd> moves focus in and out, and the arrow keys move between and select radios.
