@@ -1,0 +1,75 @@
+Floating popups use a **glass surface**: a tinted, translucent fill with a backdrop blur, so the page shows through softly instead of being covered. It is a single shared style, so every popup looks the same and follows your theme.
+
+<Preview name="guides/glass-compare" />
+
+## Anatomy
+
+A glass popup stacks three things:
+
+| Layer | Value | Role |
+| --- | --- | --- |
+| Tint | `bg-tooltip/60` | The `--sl-tooltip` color at 60% opacity. |
+| Blur | `backdrop-blur-[16px]` | Blurs whatever is behind the popup. |
+| Edge | 1.5px outline + `shadow-tooltip` | Keeps the popup readable on any backdrop. |
+
+The tint is derived from your theme: `--selenium-accent` mixed into `--selenium-background` by `--sl-mode-tooltip-accent` (8% in light mode, 30% in dark). Change the accent or background and every popup follows.
+
+## Where it is used
+
+<Preview name="guides/glass-popups" />
+
+| Surface | Components |
+| --- | --- |
+| Glass popup | Tooltip, Popover, Hover Card, Select, Dropdown, Combobox, Dropdown Menu, Context Menu, Menubar, and the Command dialog |
+| Opaque popup | Dialog, Alert Dialog, Sheet, Toast |
+| Blurred backdrop | Dialog, Alert Dialog, Sheet and Command: a `bg-black/30` scrim with a 12px blur behind the modal |
+
+Modal surfaces stay opaque on purpose: they hold forms and long text, where legibility beats the effect.
+
+## Tuning
+
+### Tint strength
+
+`--sl-mode-tooltip-accent` sets how much accent is mixed into the tint. Higher is more colorful. Set it on `:root`, or on a `.sl-theme` element to scope it.
+
+<Preview name="guides/glass-tint" />
+
+### Fill color
+
+To skip the derivation and pick the color yourself, set `--selenium-tooltip`:
+
+```css
+:root {
+  --selenium-tooltip: #eef0ff;
+}
+```
+
+The popup shadow is derived separately, from the accent and background.
+
+### One popup
+
+Pass `className` to the popup part. `tailwind-merge` lets your utilities replace the defaults, for example to make a popover opaque:
+
+```tsx
+<PopoverContent className="bg-surface backdrop-blur-none">...</PopoverContent>
+```
+
+## Glass controls
+
+Buttons, inputs and checkboxes placed on a gradient or image can blur it too. Add the `sl-glass-children` utility to a container: its descendant buttons, checkbox controls, inputs, dropdowns and skeletons get `backdrop-filter: var(--sl-glass-filter)` and a translucent background.
+
+<Preview name="guides/glass-children" />
+
+Change the blur strength with `--sl-glass-filter`:
+
+```css
+:root {
+  --sl-glass-filter: blur(20px) saturate(120%);
+}
+```
+
+The default is `blur(12px) saturate(110%)` in light mode and `blur(12px)` in dark mode. Buttons with a `color` or `primary` are left solid.
+
+## Notes
+
+> Glass needs something behind it. Over a flat background it looks like a plain tinted panel, which is expected. Blur is also the costly part of the effect, so avoid placing many glass controls over animated content.
