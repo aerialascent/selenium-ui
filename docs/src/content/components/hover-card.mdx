@@ -1,0 +1,49 @@
+<Preview name="hover-card/basic" height="h-[300px]" />
+
+## Usage
+
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "selenium-ui"
+
+<HoverCard>
+  <HoverCardTrigger href="/profile">@selenium</HoverCardTrigger>
+  <HoverCardContent>Preview content</HoverCardContent>
+</HoverCard>
+```
+
+Use a hover card to preview content behind a link. It opens on hover or keyboard focus and must not hold interactive content. Use [Popover](/docs/components/popover) for that.
+
+To style the trigger as a library link, pass `render={<Link href="..." />}`.
+
+## Examples
+
+### Side
+
+Use `side` to choose where the card opens. It flips automatically when there is no room.
+
+<Preview name="hover-card/sides" height="h-[300px]" />
+
+### Delay
+
+The trigger accepts `delay` and `closeDelay` (in milliseconds) to tune when the card opens and closes.
+
+<Preview name="hover-card/delay" height="h-[300px]" />
+
+## API Reference
+
+<PropsTable title="HoverCard" from={{ label: "PreviewCard.Root", href: "https://base-ui.com/react/components/preview-card#root" }} rows={[]} />
+
+<PropsTable title="HoverCardTrigger" from={{ label: "PreviewCard.Trigger", href: "https://base-ui.com/react/components/preview-card#trigger" }} rows={[]} />
+
+<PropsTable title="HoverCardContent" from={{ label: "PreviewCard.Popup", href: "https://base-ui.com/react/components/preview-card#popup" }} rows={[
+  { name: "side", type: '"top" | "right" | "bottom" | "left" | "inline-end" | "inline-start"', description: "Which side of the trigger to place the card on." },
+  { name: "align", type: '"start" | "center" | "end"', default: '"center"', description: "Alignment against the trigger." },
+  { name: "sideOffset", type: "number", default: "8", description: "Distance from the trigger in pixels." },
+  { name: "alignOffset", type: "number", description: "Offset along the alignment axis in pixels." },
+  { name: "collisionPadding", type: "number | Padding", description: "Minimum distance to keep from viewport edges." },
+  { name: "className", type: "string", description: "Merged onto the popup. The default width is w-72." },
+]} />
+
+## Accessibility
+
+Hover cards are a visual enhancement for pointer and keyboard-focus users and are not announced to screen readers; the trigger link must make sense on its own.

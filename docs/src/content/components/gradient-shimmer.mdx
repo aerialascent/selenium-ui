@@ -1,0 +1,52 @@
+<Preview name="gradient-shimmer/basic" />
+
+## Usage
+
+`GradientShimmer` renders a `<canvas>` that fills its parent (`h-full w-full`), so give the parent a size.
+
+```tsx
+import { GradientShimmer } from "selenium-ui"
+
+<div className="h-64 w-full overflow-hidden rounded-card">
+  <GradientShimmer />
+</div>
+```
+
+The gradient colors come from the active theme and are re-read when the theme or color scheme changes. The canvas is `aria-hidden`, pauses while off screen, and holds still when the user prefers reduced motion. If WebGL is unavailable, a static gradient is shown instead.
+
+## Examples
+
+### Without intro
+
+Pass `intro={false}` to skip the entrance animation on mount.
+
+<Preview name="gradient-shimmer/no-intro" />
+
+### Imperative controls
+
+A ref exposes `intro()` to replay the entrance animation and `emphasize()` to briefly speed up and brighten the waves.
+
+<Preview name="gradient-shimmer/imperative" />
+
+### Behind content
+
+The canvas is `pointer-events-none`, so it can sit under content. Position it with `className`.
+
+<Preview name="gradient-shimmer/hero" />
+
+### Full-page background
+
+With `background`, the canvas becomes `fixed` and covers the viewport. Render it once near the root of your page.
+
+```tsx
+<GradientShimmer background />
+```
+
+## API Reference
+
+<PropsTable title="GradientShimmer" rows={[
+  { name: "intro", type: "boolean", default: "true", description: "Play the entrance animation on mount. Set to false to disable it." },
+  { name: "background", type: "boolean", description: "Make the canvas fixed to the viewport, covering the full screen." },
+  { name: "className", type: "string", description: "Classes merged onto the canvas." },
+  { name: "ref", type: "GradientShimmerHandle", description: "Handle with intro(): void and emphasize(): void." },
+]} />

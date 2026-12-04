@@ -1,0 +1,89 @@
+<Preview name="dropdown/basic" />
+
+## Usage
+
+```tsx
+import { Dropdown, DropdownItem } from "selenium-ui"
+
+// From an options array
+<Dropdown
+  aria-label="Release channel"
+  placeholder="Release channel"
+  options={[
+    { value: "stable", label: "Stable" },
+    { value: "beta", label: "Beta" },
+  ]}
+/>
+
+// Or with DropdownItem children
+<Dropdown aria-label="OS" placeholder="OS">
+  <DropdownItem value="mac">macOS</DropdownItem>
+  <DropdownItem value="linux">Linux</DropdownItem>
+</Dropdown>
+```
+
+`Dropdown` is a single-component select: it renders the trigger, popup and items. For custom composition use [Select](/docs/components/select).
+
+## Examples
+
+### Controlled
+
+Pass `value` and `onValueChange`. Use `defaultValue` for uncontrolled usage.
+
+<Preview name="dropdown/controlled" />
+
+### Item children
+
+Use `DropdownItem` children instead of `options`.
+
+<Preview name="dropdown/items" />
+
+### Disabled
+
+Disable the whole dropdown with `disabled`, or single options via `disabled` on the option or item.
+
+<Preview name="dropdown/disabled" />
+
+### Form
+
+Give it a `name` to submit its value with a form; `required` is supported too.
+
+<Preview name="dropdown/form" />
+
+## API Reference
+
+<PropsTable title="Dropdown" from={{ label: "Select.Trigger", href: "https://base-ui.com/react/components/select#trigger" }} rows={[
+  { name: "aria-label", type: "string", required: true, description: "Accessible name of the trigger." },
+  { name: "options", type: "readonly DropdownOption[]", description: "Options to render. Mutually exclusive with children." },
+  { name: "children", type: "ReactNode", description: "DropdownItem elements. Mutually exclusive with options." },
+  { name: "placeholder", type: "string", description: "Shown when no value is selected. Required if neither options nor children are given." },
+  { name: "value", type: "string", description: "Controlled selected value." },
+  { name: "defaultValue", type: "string", description: "Initial value when uncontrolled." },
+  { name: "onValueChange", type: "(value: string) => void", description: "Called when the selection changes." },
+  { name: "width", type: "string", description: "CSS width applied to the trigger." },
+  { name: "name", type: "string", description: "Form field name." },
+  { name: "required", type: "boolean", description: "Marks the field as required." },
+  { name: "readOnly", type: "boolean", description: "Prevents changing the value." },
+  { name: "disabled", type: "boolean", description: "Disables the dropdown." },
+  { name: "open", type: "boolean", description: "Controlled open state." },
+  { name: "defaultOpen", type: "boolean", description: "Initial open state." },
+  { name: "onOpenChange", type: "function", description: "Called when the popup opens or closes." },
+  { name: "form", type: "string", description: "Id of the form to associate with." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string", description: "Merged onto the trigger." },
+]} />
+
+<PropsTable title="DropdownOption" rows={[
+  { name: "value", type: "string", required: true },
+  { name: "label", type: "string", required: true, description: "Text shown in the list and the trigger." },
+  { name: "disabled", type: "boolean", description: "Prevents selecting the option." },
+]} />
+
+<PropsTable title="DropdownItem" from={{ label: "Select.Item", href: "https://base-ui.com/react/components/select#item" }} rows={[
+  { name: "value", type: "string", required: true, description: "Value selected by this item." },
+  { name: "className", type: "string | function", description: "Merged with the item styles." },
+]} />
+
+## Accessibility
+
+Provide `aria-label` (required by the types) since the trigger has no visible label. Keyboard behavior follows Base UI Select: arrow keys move, typing searches, `Enter` selects and `Escape` closes.

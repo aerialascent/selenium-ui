@@ -1,0 +1,66 @@
+<Preview name="field/basic" />
+
+## Usage
+
+```tsx
+import { Field, FieldLabel, FieldControl, FieldDescription, FieldError } from "selenium-ui"
+
+<Field>
+  <FieldLabel>Display name</FieldLabel>
+  <FieldControl placeholder="Jane Doe" />
+  <FieldDescription>Shown on your public profile.</FieldDescription>
+  <FieldError match>Required.</FieldError>
+</Field>
+```
+
+`Field` connects the label, control, description and error for accessibility and form validation. `FieldControl` is the styled input; see also [Input](/docs/components/input).
+
+## Examples
+
+### Error
+
+Set `invalid` on `Field` and render `FieldError` with `match` to always show the message.
+
+<Preview name="field/error" />
+
+### Native validation
+
+Use native constraints (`required`, `type="email"`); `FieldError` shows the browser's validation message on blur.
+
+<Preview name="field/validation" />
+
+### Disabled
+
+<Preview name="field/disabled" />
+
+### Small
+
+<Preview name="field/small" />
+
+## API Reference
+
+<PropsTable title="Field" from={{ label: "Field.Root", href: "https://base-ui.com/react/components/field#root" }} rows={[
+  { name: "className", type: "string | function", description: "Merged with the layout styles (a full-width column with a 6px gap)." },
+]} />
+
+<PropsTable title="FieldLabel" from={{ label: "Field.Label", href: "https://base-ui.com/react/components/field#label" }} rows={[
+  { name: "className", type: "string | function", description: "Merged with the label styles. Dims when the field is disabled." },
+]} />
+
+<PropsTable title="FieldControl" from={{ label: "Field.Control", href: "https://base-ui.com/react/components/field#control" }} rows={[
+  { name: "small", type: "boolean", default: "false", description: "Compact height and 14px text." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string | function", description: "Merged onto the input." },
+]} />
+
+<PropsTable title="FieldDescription" from={{ label: "Field.Description", href: "https://base-ui.com/react/components/field#description" }} rows={[
+  { name: "className", type: "string | function", description: "Merged with the description styles." },
+]} />
+
+<PropsTable title="FieldError" from={{ label: "Field.Error", href: "https://base-ui.com/react/components/field#error" }} rows={[
+  { name: "className", type: "string | function", description: "Merged with the danger-tone text styles." },
+]} />
+
+## Accessibility
+
+`FieldLabel` is associated with `FieldControl`, and `FieldDescription` and `FieldError` are linked to it through `aria-describedby` by Base UI.

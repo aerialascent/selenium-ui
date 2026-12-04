@@ -1,0 +1,115 @@
+<Preview name="dropdown-menu/basic" height="h-[360px]" />
+
+## Usage
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from "selenium-ui"
+
+<DropdownMenu>
+  <DropdownMenuTrigger render={<Button />}>Actions</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>My account</DropdownMenuLabel>
+      <DropdownMenuItem>Duplicate</DropdownMenuItem>
+    </DropdownMenuGroup>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem destructive>Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+## Examples
+
+### Shortcuts
+
+`DropdownMenuShortcut` pushes a hint to the right edge of an item.
+
+<Preview name="dropdown-menu/shortcuts" height="h-[240px]" />
+
+### Checkbox items
+
+<Preview name="dropdown-menu/checkbox" height="h-[240px]" />
+
+### Radio items
+
+<Preview name="dropdown-menu/radio" height="h-[260px]" />
+
+### Submenu
+
+Nest a `DropdownMenuSub`. `DropdownMenuSubContent` opens flush against its trigger.
+
+<Preview name="dropdown-menu/submenu" height="h-[260px]" />
+
+## API Reference
+
+<PropsTable title="DropdownMenu" from={{ label: "Menu.Root", href: "https://base-ui.com/react/components/menu#root" }} rows={[]} />
+
+<PropsTable title="DropdownMenuTrigger" from={{ label: "Menu.Trigger", href: "https://base-ui.com/react/components/menu#trigger" }} rows={[]} />
+
+<PropsTable title="DropdownMenuContent" from={{ label: "Menu.Popup", href: "https://base-ui.com/react/components/menu#popup" }} rows={[
+  { name: "side", type: "Positioner side", description: "Which side of the anchor to place the menu." },
+  { name: "align", type: '"start" | "center" | "end"', description: "Alignment against the anchor." },
+  { name: "sideOffset", type: "number | function", default: "6", description: "Distance from the anchor." },
+  { name: "alignOffset", type: "number | function", description: "Offset along the alignment axis." },
+  { name: "collisionPadding", type: "Padding", description: "Padding kept from the viewport edges." },
+  { name: "anchor", type: "Positioner anchor", description: "Element or ref to anchor to instead of the trigger." },
+  { name: "className", type: "string | function", description: "Merged with the popup styles." },
+]} />
+
+<PropsTable title="DropdownMenuItem" from={{ label: "Menu.Item", href: "https://base-ui.com/react/components/menu#item" }} rows={[
+  { name: "destructive", type: "boolean", description: "Colors the item with the danger tone." },
+  { name: "className", type: "string | function", description: "Merged with the item styles." },
+]} />
+
+<PropsTable title="DropdownMenuCheckboxItem" from={{ label: "Menu.CheckboxItem", href: "https://base-ui.com/react/components/menu#checkbox-item" }} rows={[
+  { name: "className", type: "string | function", description: "Merged with the item styles. A check indicator is rendered at the end." },
+]} />
+
+<PropsTable title="DropdownMenuRadioGroup" from={{ label: "Menu.RadioGroup", href: "https://base-ui.com/react/components/menu#radio-group" }} rows={[]} />
+
+<PropsTable title="DropdownMenuRadioItem" from={{ label: "Menu.RadioItem", href: "https://base-ui.com/react/components/menu#radio-item" }} rows={[
+  { name: "className", type: "string | function", description: "Merged with the item styles. A check indicator is rendered at the end." },
+]} />
+
+<PropsTable title="DropdownMenuGroup" from={{ label: "Menu.Group", href: "https://base-ui.com/react/components/menu#group" }} rows={[]} />
+
+<PropsTable title="DropdownMenuLabel" from={{ label: "Menu.GroupLabel", href: "https://base-ui.com/react/components/menu#group-label" }} rows={[
+  { name: "className", type: "string | function", description: "Merged with the label styles." },
+]} />
+
+<PropsTable title="DropdownMenuSeparator" rows={[
+  { name: "className", type: "string", description: "Merged onto the separator." },
+]} />
+
+Wraps [Separator](/docs/components/separator); its props are accepted.
+
+<PropsTable title="DropdownMenuSub" from={{ label: "Menu.SubmenuRoot", href: "https://base-ui.com/react/components/menu#submenu-root" }} rows={[]} />
+
+<PropsTable title="DropdownMenuSubTrigger" from={{ label: "Menu.SubmenuTrigger", href: "https://base-ui.com/react/components/menu#submenu-trigger" }} rows={[
+  { name: "className", type: "string | function", description: "Merged with the item styles. A chevron is rendered at the end." },
+]} />
+
+<PropsTable title="DropdownMenuSubContent" rows={[
+  { name: "sideOffset", type: "number | function", default: "0", description: "Distance from the submenu trigger." },
+  { name: "alignOffset", type: "number | function", default: "-4", description: "Offset along the alignment axis." },
+]} />
+
+Otherwise accepts the same props as `DropdownMenuContent`.
+
+<PropsTable title="DropdownMenuShortcut" rows={[
+  { name: "className", type: "string", description: "Merged onto the span." },
+]} />
+
+A `span` aligned to the end of the item; all `span` props are passed through.
+
+## Accessibility
+
+Keyboard behavior comes from Base UI Menu: `Enter`/`Space`/arrow keys open the menu, arrows move, typing jumps to items, `ArrowRight` opens submenus, `Escape` closes.
