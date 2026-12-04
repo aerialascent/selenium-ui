@@ -1,5 +1,5 @@
-import { Toaster, ToastProvider, TooltipProvider } from "selenium-ui"
-import { Sidebar } from "./layout/sidebar"
+import { SidebarInset, SidebarProvider, Toaster, ToastProvider, TooltipProvider } from "selenium-ui"
+import { AppSidebar } from "./layout/sidebar"
 import { TopBar } from "./layout/top-bar"
 import { groupedSections, sectionIds } from "./sections"
 import { GroupHeading, Section } from "./ui"
@@ -11,22 +11,24 @@ export function App() {
   return (
     <ToastProvider>
       <TooltipProvider>
-        <TopBar activeId={activeId} />
-        <Sidebar activeId={activeId} />
-        <main className="isolate lg:pl-64">
-          <div className="mx-auto flex max-w-[920px] flex-col gap-20 px-6 pt-12 pb-32 sm:px-10">
-            {groupedSections.map(({ group, sections }) => (
-              <div key={group} className="flex flex-col gap-16">
-                <GroupHeading>{group}</GroupHeading>
-                {sections.map(({ id, title, component: Component }) => (
-                  <Section key={id} id={id} title={title}>
-                    <Component />
-                  </Section>
-                ))}
-              </div>
-            ))}
-          </div>
-        </main>
+        <SidebarProvider className="h-auto min-h-svh items-start">
+          <AppSidebar activeId={activeId} />
+          <SidebarInset className="isolate">
+            <TopBar />
+            <div className="mx-auto flex max-w-[920px] flex-col gap-20 px-6 pt-12 pb-32 sm:px-10">
+              {groupedSections.map(({ group, sections }) => (
+                <div key={group} className="flex flex-col gap-16">
+                  <GroupHeading>{group}</GroupHeading>
+                  {sections.map(({ id, title, component: Component }) => (
+                    <Section key={id} id={id} title={title}>
+                      <Component />
+                    </Section>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </SidebarInset>
+        </SidebarProvider>
         <Toaster />
       </TooltipProvider>
     </ToastProvider>
