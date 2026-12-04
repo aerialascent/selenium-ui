@@ -1,0 +1,116 @@
+<Preview name="select/basic" height="h-[280px]" />
+
+## Usage
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "selenium-ui"
+
+const items = [
+  { value: "apple", label: "Apple" },
+  { value: "banana", label: "Banana" },
+]
+
+<Select items={items}>
+  <SelectTrigger aria-label="Fruit">
+    <SelectValue placeholder="Pick a fruit" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectGroup>
+      <SelectLabel>Fruits</SelectLabel>
+      <SelectItem value="apple">Apple</SelectItem>
+      <SelectItem value="banana">Banana</SelectItem>
+    </SelectGroup>
+    <SelectSeparator />
+    <SelectItem value="other">Other</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+<Callout title="Pass items">
+Give `Select` an `items` array of `{ value, label }` so `SelectValue` shows the selected item's label. Without it the raw value is displayed.
+</Callout>
+
+## Examples
+
+### Groups
+
+Organise options with `SelectGroup`, `SelectLabel` and `SelectSeparator`.
+
+<Preview name="select/groups" height="h-[360px]" />
+
+### Controlled
+
+Own the value with `value` and `onValueChange`. The value is `null` when nothing is selected.
+
+<Preview name="select/controlled" height="h-[320px]" />
+
+### Disabled
+
+Disable the whole select, or individual items.
+
+<Preview name="select/disabled" height="h-[280px]" />
+
+### Ring color
+
+`ringColor` recolors the keyboard focus ring on the trigger.
+
+<Preview name="select/ring-color" height="h-[260px]" />
+
+### Form
+
+Set `name` to submit the value with a form.
+
+<Preview name="select/form" height="h-[320px]" />
+
+## API Reference
+
+<PropsTable title="Select" from={{ label: "Select.Root", href: "https://base-ui.com/react/components/select#root" }} rows={[
+  { name: "items", type: "{ value: string; label: ReactNode }[]", description: "Lets SelectValue render the selected item's label." },
+  { name: "value / defaultValue", type: "Value | null", description: "Controlled and uncontrolled value." },
+  { name: "onValueChange", type: "(value: Value | null, details) => void", description: "Called when the value changes." },
+]} />
+
+<PropsTable title="SelectTrigger" from={{ label: "Select.Trigger", href: "https://base-ui.com/react/components/select#trigger" }} rows={[
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string", description: "Merged with the trigger styles. Use it to set the width." },
+]} />
+
+<PropsTable title="SelectValue" from={{ label: "Select.Value", href: "https://base-ui.com/react/components/select#value" }} rows={[
+  { name: "placeholder", type: "ReactNode", description: "Shown, in the tertiary text color, while nothing is selected." },
+  { name: "className", type: "string" },
+]} />
+
+<PropsTable title="SelectContent" from={{ label: "Select.Popup", href: "https://base-ui.com/react/components/select#popup" }} rows={[
+  { name: "side", type: '"top" | "right" | "bottom" | "left"', description: "Which side of the trigger the popup opens on." },
+  { name: "align", type: '"start" | "center" | "end"', description: "Alignment against the trigger." },
+  { name: "sideOffset", type: "number", default: "6", description: "Gap between trigger and popup in px." },
+  { name: "alignOffset", type: "number", description: "Offset along the alignment axis." },
+  { name: "collisionPadding", type: "number | Padding", description: "Distance kept from the viewport edge." },
+  { name: "className", type: "string" },
+]} />
+
+<PropsTable title="SelectItem" from={{ label: "Select.Item", href: "https://base-ui.com/react/components/select#item" }} rows={[
+  { name: "value", type: "Value", required: true, description: "The value this item selects." },
+  { name: "disabled", type: "boolean", default: "false" },
+]} />
+
+<PropsTable title="SelectGroup / SelectLabel" from={{ label: "Select.Group", href: "https://base-ui.com/react/components/select#group" }} rows={[
+  { name: "className", type: "string", description: "SelectLabel only. SelectGroup is Select.Group unchanged." },
+]} />
+
+<PropsTable title="SelectSeparator" rows={[
+  { name: "className", type: "string" },
+]} />
+
+## Accessibility
+
+Always give `SelectTrigger` an `aria-label`, or label it with a `Field`. Keyboard handling (arrow keys, typeahead, Enter, Escape) comes from Base UI.

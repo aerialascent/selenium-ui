@@ -1,0 +1,174 @@
+<Preview name="sidebar/basic" height="h-[560px]" />
+
+## Usage
+
+`SidebarProvider` owns the state and needs a height: the sidebar stretches to it (use `h-svh` for a full page, or a sized container as in these demos).
+
+```tsx
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+  IconInbox,
+} from "selenium-ui"
+
+<div className="h-svh">
+  <SidebarProvider>
+    <Sidebar collapsible>
+      <SidebarHeader>…</SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Application</SidebarGroupLabel>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton isActive>
+                <IconInbox />
+                Inbox
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter>…</SidebarFooter>
+    </Sidebar>
+    <SidebarInset>
+      <SidebarTrigger />
+      …
+    </SidebarInset>
+  </SidebarProvider>
+</div>
+```
+
+<Callout title="Icon first, label as text">
+In `SidebarMenuButton`, put an icon first and the label as plain text (or `SidebarMenuLabel`). When the sidebar collapses to its icon rail, labels, badges and chevrons hide and only the icon stays.
+</Callout>
+
+## Examples
+
+### Expanded only
+
+Without `collapsible` the sidebar stays expanded on desktop.
+
+<Preview name="sidebar/static" height="h-[560px]" />
+
+### Submenu
+
+Nest a `Collapsible` inside a menu item. `SidebarMenuChevron` rotates when the panel opens.
+
+<Preview name="sidebar/submenu" height="h-[560px]" />
+
+### Search and footer
+
+`SidebarSearch` is hidden in the icon rail. Filter the menu with its `value`.
+
+<Preview name="sidebar/search-footer" height="h-[560px]" />
+
+### Resizable
+
+`resizable` adds a drag handle on the inner edge. It also responds to the arrow keys (16px steps), Home and End; double-click resets to `defaultWidth`.
+
+<Preview name="sidebar/resizable" height="h-[560px]" />
+
+### Right side
+
+<Preview name="sidebar/right" height="h-[560px]" />
+
+### useSidebar
+
+Read and change the state from anywhere inside the provider.
+
+<Preview name="sidebar/use-sidebar" height="h-[560px]" />
+
+## Mobile
+
+Below 768px (`max-width: 767px`) the sidebar renders inside a [Sheet](/docs/components/sheet) on the same `side`, and `SidebarTrigger` opens it. On mobile the sheet is portaled, so `className` lands on the sidebar's inner wrapper and only `style` reaches the sheet itself. An `aria-label` on `Sidebar` becomes the sheet's title (default "Sidebar").
+
+## Keyboard shortcut
+
+`Cmd/Ctrl+B` toggles the sidebar. It is ignored while typing in an input, textarea, select or editable element, and on desktop it only acts when at least one `collapsible` sidebar is mounted. Disable it with `shortcut={false}` when several providers share a page.
+
+## Sizing
+
+Override `--sidebar-width` (default `16rem`) and `--sidebar-width-icon` (default `3.75rem`) on the sidebar or an ancestor. When `resizable`, the width comes from `defaultWidth` instead.
+
+```tsx
+<Sidebar collapsible style={{ "--sidebar-width": "20rem" } as React.CSSProperties}>
+```
+
+## API Reference
+
+<PropsTable title="SidebarProvider" rows={[
+  { name: "defaultOpen", type: "boolean", default: "true", description: "Initial desktop state when uncontrolled." },
+  { name: "open", type: "boolean", description: "Controlled desktop state." },
+  { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when the desktop state changes." },
+  { name: "shortcut", type: "boolean", default: "true", description: "Toggle with Cmd/Ctrl+B." },
+  { name: "className", type: "string", description: "Merged with `flex h-full w-full`." },
+]} />
+
+<PropsTable title="Sidebar" rows={[
+  { name: "side", type: '"left" | "right"', default: '"left"' },
+  { name: "collapsible", type: "boolean", default: "false", description: "Collapses to an icon rail when toggled." },
+  { name: "resizable", type: "boolean", default: "false", description: "Adds a drag handle on the inner edge." },
+  { name: "defaultWidth", type: "number", default: "256", description: "Starting width in px when resizable." },
+  { name: "minWidth", type: "number", default: "192", description: "Narrowest width in px when resizable." },
+  { name: "maxWidth", type: "number", default: "480", description: "Widest width in px when resizable." },
+  { name: "onWidthChange", type: "(width: number) => void", description: "Called with the new width in px while resizing." },
+  { name: "className / style", type: "string / CSSProperties" },
+]} />
+
+The desktop sidebar is an `aside` carrying `data-state` (`expanded` or `collapsed`), `data-side` and `data-resizing`. Children can style against the `group/sidebar` group, for example `group-data-[collapsed]/sidebar:hidden`.
+
+<PropsTable title="useSidebar()" rows={[
+  { name: "open", type: "boolean", description: "Whether the desktop sidebar is expanded." },
+  { name: "setOpen", type: "(open: boolean) => void" },
+  { name: "toggle", type: "() => void", description: "Expands or collapses on desktop, opens or closes the sheet on mobile." },
+  { name: "isMobile", type: "boolean" },
+  { name: "openMobile", type: "boolean" },
+  { name: "setOpenMobile", type: "(open: boolean) => void" },
+]} />
+
+Throws if used outside a `SidebarProvider`.
+
+<PropsTable title="SidebarTrigger" from={{ label: "Button", href: "/docs/components/button" }} rows={[
+  { name: "onClick", type: "MouseEventHandler", description: "Runs first; call `event.preventDefault()` to skip the toggle." },
+  { name: "children", type: "ReactNode", description: "Defaults to the sidebar icon." },
+]} />
+
+It is a transparent circular button labelled "Toggle sidebar". `circle`, `primary` and `transparent` are not accepted.
+
+<PropsTable title="SidebarMenuButton / SidebarMenuSubButton" from={{ label: "Button", href: "https://base-ui.com/react/components/button" }} rows={[
+  { name: "isActive", type: "boolean", default: "false", description: "Highlights the current item (`data-active`)." },
+  { name: "render", type: "ReactElement", description: "For links, use `render={<a href=\"…\" />}` with `nativeButton={false}`." },
+]} />
+
+<PropsTable title="SidebarSearch" from={{ label: "SearchBar", href: "/docs/components/input" }} rows={[
+  { name: "…", type: "SearchBarProps", description: "Hidden when the sidebar is collapsed to its icon rail." },
+]} />
+
+The remaining parts accept their element's native props and `className`:
+
+| Part | Element | Purpose |
+| --- | --- | --- |
+| `SidebarInset` | `main` | Page content next to the sidebar. |
+| `SidebarHeader`, `SidebarFooter` | `div` | Fixed areas above and below the content. |
+| `SidebarContent` | `div` | Scrollable middle area. |
+| `SidebarSeparator` | `Separator` | Divider between sections. |
+| `SidebarGroup`, `SidebarGroupLabel` | `div` | A group of items with an uppercase label (hidden when collapsed). |
+| `SidebarMenu`, `SidebarMenuItem` | `ul`, `li` | List of items. |
+| `SidebarMenuLabel` | `span` | Truncating label; hidden when collapsed. |
+| `SidebarMenuBadge` | `span` | Trailing count; hidden when collapsed. |
+| `SidebarMenuChevron` | icon | Chevron for a `Collapsible` trigger. Takes only `className`. |
+| `SidebarMenuSub`, `SidebarMenuSubItem` | `ul`, `li` | Nested list under an item. |
+
+## Accessibility
+
+On the resizable handle: `role="separator"` with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, focusable, and labelled "Resize sidebar". `SidebarTrigger` is labelled "Toggle sidebar". When collapsed, labels become screen-reader-only text, so icon buttons keep their names.

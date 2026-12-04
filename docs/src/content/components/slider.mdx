@@ -1,0 +1,79 @@
+<Preview name="slider/basic" />
+
+## Usage
+
+```tsx
+import { Slider } from "selenium-ui"
+
+<Slider defaultValue={40} aria-label="Volume" getThumbAriaLabel={() => "Volume"} />
+```
+
+Pass an array to get a range slider. One thumb is rendered per array item.
+
+```tsx
+<Slider defaultValue={[20, 70]} getThumbAriaLabel={(i) => (i === 0 ? "Minimum" : "Maximum")} />
+```
+
+<Callout title="Set the initial value">
+The number of thumbs is read from `value` or `defaultValue`. Always provide one of them.
+</Callout>
+
+## Examples
+
+### Controlled
+
+Own the value with `value` and `onValueChange`.
+
+<Preview name="slider/controlled" />
+
+### Range
+
+Use an array value with one label per thumb.
+
+<Preview name="slider/range" />
+
+### Steps
+
+Use `min`, `max` and `step` to restrict values.
+
+<Preview name="slider/steps" />
+
+### Colors
+
+`color` sets the fill and thumb ring color.
+
+<Preview name="slider/colors" />
+
+### With value
+
+`SliderValue` renders the current value as text inside the slider.
+
+<Preview name="slider/value" />
+
+### Disabled
+
+<Preview name="slider/disabled" />
+
+## API Reference
+
+<PropsTable title="Slider" from={{ label: "Slider.Root", href: "https://base-ui.com/react/components/slider#root" }} rows={[
+  { name: "value / defaultValue", type: "number | readonly number[]", description: "Controlled and uncontrolled value. An array renders one thumb per item." },
+  { name: "onValueChange", type: "(value, details) => void" },
+  { name: "min / max / step", type: "number", description: "Range and increment. Passed to Base UI." },
+  { name: "color", type: "ThemeColor", default: '"primary"', description: "Fill and thumb ring color." },
+  { name: "ringColor", type: "ThemeColor", description: "Color of the keyboard focus ring." },
+  { name: "getThumbAriaLabel", type: "(index: number) => string", description: "Accessible label for each thumb." },
+  { name: "thumbAlignment", type: '"center" | "edge" | "edge-client-only"', default: '"edge"', description: "How thumbs sit at the ends of the track." },
+  { name: "className", type: "string" },
+  { name: "children", type: "ReactNode", description: "Rendered after the control, e.g. a SliderValue." },
+]} />
+
+`orientation` is not accepted; the slider is always horizontal.
+
+<PropsTable title="SliderValue" from={{ label: "Slider.Value", href: "https://base-ui.com/react/components/slider#value" }} rows={[
+  { name: "className", type: "string" },
+]} />
+
+## Accessibility
+
+Label the slider with `aria-label` or a surrounding label, and set `getThumbAriaLabel` so each thumb has a name, especially for ranges. Arrow keys, Home, End and Page Up/Down are handled by Base UI.

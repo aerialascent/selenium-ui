@@ -1,0 +1,40 @@
+<Preview name="skeleton/basic" />
+
+## Usage
+
+```tsx
+import { Skeleton } from "selenium-ui"
+
+<Skeleton width="160px" height="16px" />
+```
+
+A `Skeleton` fills its container (`w-full h-full`) unless you pass `width` or `height`. Shape it with `className`, for example `rounded-full` for an avatar.
+
+## Examples
+
+### Card
+
+Compose several skeletons to mirror the layout that will load.
+
+<Preview name="skeleton/card" />
+
+### Loading state
+
+Swap skeletons for the real content once it is ready.
+
+<Preview name="skeleton/loading" />
+
+## API Reference
+
+<PropsTable title="Skeleton" rows={[
+  { name: "width", type: "string", description: "Any CSS width, applied as inline style." },
+  { name: "height", type: "string", description: "Any CSS height, applied as inline style." },
+  { name: "className", type: "string", description: "Merged with the skeleton styles, e.g. to change the radius." },
+  { name: "style", type: "CSSProperties", description: "Merged after width and height." },
+]} />
+
+All other `div` attributes are passed through. `children` is not accepted.
+
+## Accessibility
+
+The shimmer animation is disabled when the user prefers reduced motion. A skeleton carries no semantics: set `aria-busy` on the loading region.

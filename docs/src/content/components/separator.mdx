@@ -1,0 +1,31 @@
+<Preview name="separator/basic" />
+
+## Usage
+
+```tsx
+import { Separator } from "selenium-ui"
+
+<Separator />
+<Separator orientation="vertical" />
+```
+
+## Examples
+
+### Horizontal
+
+The default. It fills the width of its container and is 1.5px tall.
+
+<Preview name="separator/horizontal" />
+
+### Vertical
+
+Place it in a flex row with a fixed height. It stretches to the row with `self-stretch`.
+
+<Preview name="separator/vertical" />
+
+## API Reference
+
+<PropsTable title="Separator" from={{ label: "Separator", href: "https://base-ui.com/react/components/separator" }} rows={[
+  { name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"' },
+  { name: "className", type: "string", description: "Merged with the separator styles." },
+]} />

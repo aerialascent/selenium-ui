@@ -1,0 +1,84 @@
+<Preview name="sheet/basic" />
+
+## Usage
+
+```tsx
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "selenium-ui"
+
+<Sheet>
+  <SheetTrigger render={<Button />}>Open</SheetTrigger>
+  <SheetContent side="right">
+    <SheetHeader>
+      <SheetTitle>Title</SheetTitle>
+      <SheetDescription>Description</SheetDescription>
+    </SheetHeader>
+    <SheetFooter>
+      <SheetClose render={<Button />}>Close</SheetClose>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
+```
+
+## Examples
+
+### Sides
+
+`side` picks the edge the sheet slides in from.
+
+<Preview name="sheet/sides" />
+
+### Without close button
+
+Set `showClose={false}` to hide the corner button.
+
+<Preview name="sheet/no-close" />
+
+### Controlled
+
+Drive `open` and `onOpenChange` yourself, for example to open from a non-trigger element.
+
+<Preview name="sheet/controlled" />
+
+## API Reference
+
+<PropsTable title="Sheet" from={{ label: "Dialog.Root", href: "https://base-ui.com/react/components/dialog#root" }} rows={[
+  { name: "open / defaultOpen", type: "boolean" },
+  { name: "onOpenChange", type: "(open: boolean, details) => void" },
+]} />
+
+<PropsTable title="SheetTrigger" from={{ label: "Dialog.Trigger", href: "https://base-ui.com/react/components/dialog#trigger" }} rows={[
+  { name: "render", type: "ReactElement", description: "Render as another element, e.g. a Button." },
+]} />
+
+<PropsTable title="SheetContent" from={{ label: "Dialog.Popup", href: "https://base-ui.com/react/components/dialog#popup" }} rows={[
+  { name: "side", type: '"top" | "right" | "bottom" | "left"', default: '"right"', description: "Edge the sheet attaches to." },
+  { name: "showClose", type: "boolean", default: "true", description: "Render the close button in the top-right corner." },
+  { name: "className", type: "string" },
+]} />
+
+SheetContent also renders the portal and a blurred backdrop.
+
+<PropsTable title="SheetHeader / SheetFooter" rows={[
+  { name: "className", type: "string", description: "Both are plain divs. The footer sits at the bottom and right-aligns its actions." },
+]} />
+
+<PropsTable title="SheetTitle / SheetDescription" from={{ label: "Dialog.Title", href: "https://base-ui.com/react/components/dialog#title" }} rows={[
+  { name: "className", type: "string" },
+]} />
+
+<PropsTable title="SheetClose" from={{ label: "Dialog.Close", href: "https://base-ui.com/react/components/dialog#close" }} rows={[
+  { name: "render", type: "ReactElement", description: "Render as another element, e.g. a Button." },
+]} />
+
+## Accessibility
+
+Always include a `SheetTitle`; it labels the dialog. `SheetDescription` describes it. Focus is trapped while open and Escape closes it, as in Base UI's Dialog.
