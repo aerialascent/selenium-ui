@@ -33,8 +33,8 @@ jobs:
       - run: npm run typecheck --workspace selenium-ui-docs
       - run: npm run build --workspace selenium-ui-docs
         env:
-          # Project pages are served from /<repo>/. The router basename follows this base.
-          DOCS_BASE: /${{ github.event.repository.name }}/
+          # Served from the custom domain root (selenium.ascent.rest). The router basename follows this base.
+          DOCS_BASE: /
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/dist
