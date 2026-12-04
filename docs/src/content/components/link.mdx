@@ -1,0 +1,47 @@
+<Preview name="link/basic" />
+
+## Usage
+
+```tsx
+import { Link } from "selenium-ui"
+
+<Link href="https://base-ui.com">Base UI</Link>
+<Link button primary href="/docs">Get started</Link>
+```
+
+`Link` renders a plain `<a>`. For a clickable card, see `CardLink` on the [Card](/docs/components/card) page.
+
+## Examples
+
+### Button style
+
+`button` gives the link the look of a [Button](/docs/components/button). `primary` is shorthand for `color="primary"`.
+
+<Preview name="link/button" />
+
+### Colors
+
+Colors apply only with `button`. See [Colors](/docs/colors).
+
+<Preview name="link/colors" />
+
+### External links
+
+Links whose `href` resolves to a different origin automatically get `target="_blank"` and `rel="noopener noreferrer"`. Explicit `target` and `rel` props win.
+
+<Preview name="link/external" />
+
+## API Reference
+
+<PropsTable title="Link" rows={[
+  { name: "href", type: "string", required: true, description: "Destination URL." },
+  { name: "button", type: "boolean", default: "false", description: "Style the link as a button." },
+  { name: "primary", type: "boolean", default: "false", description: "Primary button style (only with button)." },
+  { name: "color", type: "ThemeColor", default: '"default"', description: "Button color (only with button)." },
+  { name: "target", type: "string", description: "Defaults to \"_blank\" for external links; otherwise unset." },
+  { name: "rel", type: "string", description: "Defaults to \"noopener noreferrer\" for external links; otherwise unset." },
+  { name: "ringColor", type: "ThemeColor", description: "Focus ring color." },
+  { name: "className", type: "string", description: "Merged onto the anchor." },
+]} />
+
+All other `<a>` attributes are passed through. External detection runs after mount, so server-rendered markup has no `target` or `rel` until hydration.

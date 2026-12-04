@@ -1,0 +1,80 @@
+<Preview name="menubar/basic" height="h-[300px]" start />
+
+## Usage
+
+```tsx
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+} from "selenium-ui"
+
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>
+        New tab <MenubarShortcut>⌘T</MenubarShortcut>
+      </MenubarItem>
+      <MenubarSeparator />
+      <MenubarItem>Print…</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+The menu items are the same parts as [Dropdown Menu](/docs/components/dropdown-menu): `MenubarItem`, `MenubarCheckboxItem`, `MenubarRadioGroup`, `MenubarRadioItem`, `MenubarGroup`, `MenubarLabel`, `MenubarSeparator`, `MenubarShortcut`, `MenubarSub`, `MenubarSubTrigger` and `MenubarSubContent`.
+
+## Examples
+
+### Submenu
+
+Nest a `MenubarSub` inside a menu.
+
+<Preview name="menubar/submenu" height="h-[300px]" start />
+
+### Checkbox and radio items
+
+<Preview name="menubar/checkbox-radio" height="h-[340px]" start />
+
+### Destructive item
+
+`destructive` on an item renders it in the danger color.
+
+<Preview name="menubar/destructive" height="h-[300px]" start />
+
+## API Reference
+
+<PropsTable title="Menubar" from={{ label: "Menubar", href: "https://base-ui.com/react/components/menubar" }} rows={[
+  { name: "className", type: "string", description: "Merged onto the bar." },
+]} />
+
+<PropsTable title="MenubarMenu" from={{ label: "Menu.Root", href: "https://base-ui.com/react/components/menu#root" }} rows={[]} />
+
+<PropsTable title="MenubarTrigger" from={{ label: "Menu.Trigger", href: "https://base-ui.com/react/components/menu#trigger" }} rows={[
+  { name: "className", type: "string", description: "Merged onto the trigger button." },
+]} />
+
+<PropsTable title="MenubarContent" from={{ label: "Menu.Popup", href: "https://base-ui.com/react/components/menu#popup" }} rows={[
+  { name: "side", type: '"top" | "right" | "bottom" | "left" | "inline-end" | "inline-start"', description: "Which side of the trigger to place the menu on." },
+  { name: "align", type: '"start" | "center" | "end"', default: '"start"', description: "Alignment against the trigger." },
+  { name: "sideOffset", type: "number", default: "8", description: "Distance from the trigger in pixels." },
+  { name: "alignOffset", type: "number", description: "Offset along the alignment axis in pixels." },
+  { name: "collisionPadding", type: "number | Padding", description: "Minimum distance to keep from viewport edges." },
+  { name: "anchor", type: "Element | RefObject | VirtualElement | (() => Element)", description: "Element to position against instead of the trigger." },
+  { name: "className", type: "string", description: "Merged onto the popup." },
+]} />
+
+<PropsTable title="MenubarItem" from={{ label: "Menu.Item", href: "https://base-ui.com/react/components/menu#item" }} rows={[
+  { name: "destructive", type: "boolean", description: "Render the item in the danger color." },
+]} />
+
+`MenubarCheckboxItem`, `MenubarRadioGroup`, `MenubarRadioItem`, `MenubarGroup`, `MenubarLabel`, `MenubarSub` and `MenubarSubTrigger` forward their props to the matching [Base UI Menu](https://base-ui.com/react/components/menu) parts. `MenubarSubContent` takes the `MenubarContent` props, with `sideOffset` defaulting to `0` and `alignOffset` to `-4`.
+
+## Accessibility
+
+Left and Right arrows move between triggers, Down or Enter opens a menu, and Escape closes it. Arrow keys navigate items; Right opens a submenu and Left closes it.

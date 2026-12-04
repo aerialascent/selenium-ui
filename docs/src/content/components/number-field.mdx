@@ -1,0 +1,58 @@
+<Preview name="number-field/basic" />
+
+## Usage
+
+```tsx
+import { NumberField } from "selenium-ui"
+
+<NumberField defaultValue={4} min={0} max={10} aria-label="Quantity" />
+```
+
+`NumberField` renders the decrement button, input and increment button for you. Give it an `aria-label` (it has no visible label of its own).
+
+## Examples
+
+### Small
+
+Use `small` for a more compact field.
+
+<Preview name="number-field/small" />
+
+### Controlled
+
+Control the value with `value` and `onValueChange`. The value is `null` when the input is empty.
+
+<Preview name="number-field/controlled" />
+
+### Step and format
+
+Set `step` for the stepper increment and `format` (an `Intl.NumberFormat` options object) to format the value.
+
+<Preview name="number-field/step" />
+
+### Disabled
+
+<Preview name="number-field/disabled" />
+
+### Custom labels and placeholder
+
+Override the accessible names of the step buttons, which default to "Decrease" and "Increase".
+
+<Preview name="number-field/labels" />
+
+## API Reference
+
+<PropsTable title="NumberField" from={{ label: "NumberField.Root", href: "https://base-ui.com/react/components/number-field#root" }} rows={[
+  { name: "small", type: "boolean", default: "false", description: "Use the compact size." },
+  { name: "width", type: "string", description: "CSS width of the field, applied to the root." },
+  { name: "aria-label", type: "string", description: "Accessible name of the input." },
+  { name: "decrementLabel", type: "string", default: '"Decrease"', description: "Accessible name of the decrement button." },
+  { name: "incrementLabel", type: "string", default: '"Increase"', description: "Accessible name of the increment button." },
+  { name: "placeholder", type: "string", description: "Placeholder of the input." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string | (state) => string", description: "Class name for the root element." },
+]} />
+
+## Accessibility
+
+The input is a spin button: <kbd>ArrowUp</kbd> and <kbd>ArrowDown</kbd> step the value, and the step buttons are named by `decrementLabel` and `incrementLabel`. Always provide `aria-label`, or associate the input with a label.

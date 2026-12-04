@@ -1,0 +1,76 @@
+<Preview name="input/basic" />
+
+## Usage
+
+```tsx
+import { Input, SearchBar } from "selenium-ui"
+
+<Input aria-label="Name" placeholder="Your name" />
+<SearchBar aria-label="Search" placeholder="Search…" />
+```
+
+`aria-label` is required by the types. When you use a visible label, prefer [Field](/docs/components/field) with `FieldControl`.
+
+## Examples
+
+### Size
+
+`small` reduces the height and font size.
+
+<Preview name="input/small" />
+
+### Leading and trailing
+
+`leading` and `trailing` render decorative icons inside the field. They are `aria-hidden`.
+
+<Preview name="input/accessories" />
+
+### Controlled
+
+Standard `value` and `onChange` work as on a native input. Use `defaultValue` for uncontrolled usage.
+
+<Preview name="input/controlled" />
+
+### Disabled
+
+<Preview name="input/disabled" />
+
+### Ring color
+
+`ringColor` sets the keyboard focus ring color. See [Focus ring](/docs/focus-ring).
+
+<Preview name="input/ring-color" />
+
+### With Field
+
+For labels, descriptions and validation errors, use `FieldControl`, which shares the same styling.
+
+<Preview name="input/in-field" />
+
+### Search bar
+
+`SearchBar` is an `Input` with a search icon, `type="search"` and a `role="search"` wrapper. It fills its container by default.
+
+<Preview name="input/search-bar" />
+
+## API Reference
+
+<PropsTable title="Input" from={{ label: "Input", href: "https://base-ui.com/react/components/input" }} rows={[
+  { name: "aria-label", type: "string", required: true, description: "Accessible name for the input." },
+  { name: "small", type: "boolean", default: "false", description: "Use the compact size." },
+  { name: "width", type: "string", description: "CSS width of the field, e.g. \"320px\". Defaults to the full width of the container." },
+  { name: "leading", type: "ReactNode", description: "Decorative element before the text, usually an icon." },
+  { name: "trailing", type: "ReactNode", description: "Decorative element after the text, usually an icon." },
+  { name: "ringColor", type: "ThemeColor", description: "Focus ring color." },
+  { name: "className", type: "string", description: "Merged onto the outer field wrapper (a label element), not the native input." },
+]} />
+
+Other native input props (`type`, `value`, `placeholder`, `disabled`, …) go to the inner input. The `size`, `width`-as-attribute and `render` props are not accepted.
+
+<PropsTable title="SearchBar" rows={[
+  { name: "width", type: "string", description: "CSS width of the search container. Defaults to the full container width." },
+  { name: "containerRef", type: "Ref<HTMLDivElement>", description: "Ref for the outer role=\"search\" element. The regular ref points to the input." },
+  { name: "small", type: "boolean", default: "false", description: "Use the compact size." },
+]} />
+
+SearchBar also accepts the remaining `Input` props, except `type`, `leading` and `trailing`.

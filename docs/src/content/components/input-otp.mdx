@@ -1,0 +1,88 @@
+<Preview name="input-otp/basic" />
+
+## Usage
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "selenium-ui"
+
+<InputOTP length={6}>
+  <InputOTPGroup>
+    <InputOTPSlot />
+    <InputOTPSlot />
+    <InputOTPSlot />
+  </InputOTPGroup>
+  <InputOTPSeparator />
+  <InputOTPGroup>
+    <InputOTPSlot />
+    <InputOTPSlot />
+    <InputOTPSlot />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+Render one `InputOTPSlot` per character; the count should match `length`. Typing advances focus, and pasting a full code fills every slot.
+
+## Examples
+
+### Separator
+
+Split the slots into groups with `InputOTPSeparator`.
+
+<Preview name="input-otp/separator" />
+
+### Controlled
+
+Use `value` and `onValueChange`, and `onValueComplete` to react when every slot is filled.
+
+<Preview name="input-otp/controlled" />
+
+### Mask
+
+`mask` hides entered characters.
+
+<Preview name="input-otp/mask" />
+
+### Alphanumeric
+
+`validationType` restricts accepted characters (`"numeric"` by default). `normalizeValue` can transform input.
+
+<Preview name="input-otp/alphanumeric" />
+
+### Disabled
+
+<Preview name="input-otp/disabled" />
+
+### Ring color
+
+<Preview name="input-otp/ring-color" />
+
+## API Reference
+
+<PropsTable title="InputOTP" from={{ label: "OTPField.Root", href: "https://base-ui.com/react/components/otp-field#root" }} rows={[
+  { name: "length", type: "number", required: true, description: "Number of characters in the code." },
+  { name: "value", type: "string", description: "Controlled value." },
+  { name: "defaultValue", type: "string", description: "Initial value when uncontrolled." },
+  { name: "onValueChange", type: "(value: string, details) => void", description: "Called when the value changes." },
+  { name: "onValueComplete", type: "(value: string, details) => void", description: "Called when all slots are filled." },
+  { name: "validationType", type: '"numeric" | "alpha" | "alphanumeric" | "none"', default: '"numeric"', description: "Which characters are accepted." },
+  { name: "mask", type: "boolean", description: "Hide entered characters." },
+  { name: "disabled", type: "boolean", description: "Disable all slots." },
+  { name: "ringColor", type: "ThemeColor", description: "Focus ring color of the slots." },
+  { name: "className", type: "string", description: "Merged onto the root." },
+]} />
+
+<PropsTable title="InputOTPGroup" rows={[
+  { name: "className", type: "string", description: "Merged onto the group. Accepts all div props." },
+]} />
+
+<PropsTable title="InputOTPSlot" from={{ label: "OTPField.Input", href: "https://base-ui.com/react/components/otp-field#input" }} rows={[
+  { name: "className", type: "string", description: "Merged onto the slot input." },
+]} />
+
+<PropsTable title="InputOTPSeparator" rows={[
+  { name: "className", type: "string", description: "Merged onto the separator. Accepts all span props; has role=\"separator\"." },
+]} />
+
+## Accessibility
+
+Each slot is a native input. Give the code a visible label or wrap it in a labelled container so assistive technology can announce its purpose.
