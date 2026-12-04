@@ -1,0 +1,66 @@
+<Preview name="accordion/basic" />
+
+## Usage
+
+```tsx
+import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "selenium-ui"
+
+<Accordion>
+  <AccordionItem value="item-1">
+    <AccordionHeader>
+      <AccordionTrigger>Question</AccordionTrigger>
+    </AccordionHeader>
+    <AccordionPanel>Answer</AccordionPanel>
+  </AccordionItem>
+</Accordion>
+```
+
+## Examples
+
+### Multiple open
+
+Set `multiple` to let several items stay open at once.
+
+<Preview name="accordion/multiple" />
+
+### Controlled
+
+`value` is an array of open item values, even when only one item can be open.
+
+<Preview name="accordion/controlled" />
+
+### Disabled
+
+Disable a single item with `disabled` on `AccordionItem`, or the whole accordion on `Accordion`.
+
+<Preview name="accordion/disabled" />
+
+## API Reference
+
+<PropsTable title="Accordion" from={{ label: "Accordion.Root", href: "https://base-ui.com/react/components/accordion#root" }} rows={[
+  { name: "ringColor", type: "ThemeColor", description: "Color of the keyboard focus ring, inherited by the triggers." },
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+<PropsTable title="AccordionItem" from={{ label: "Accordion.Item", href: "https://base-ui.com/react/components/accordion#item" }} rows={[
+  { name: "value", type: "string", description: "Identifies the item in the accordion's value." },
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+<PropsTable title="AccordionHeader" from={{ label: "Accordion.Header", href: "https://base-ui.com/react/components/accordion#header" }} rows={[
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+<PropsTable title="AccordionTrigger" from={{ label: "Accordion.Trigger", href: "https://base-ui.com/react/components/accordion#trigger" }} rows={[
+  { name: "children", type: "ReactNode", description: "The label. A chevron that rotates when the panel is open is added after it." },
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+<PropsTable title="AccordionPanel" from={{ label: "Accordion.Panel", href: "https://base-ui.com/react/components/accordion#panel" }} rows={[
+  { name: "children", type: "ReactNode", description: "The content, wrapped in a padded container. The height animates open and closed." },
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+## Accessibility
+
+The trigger is a button inside a heading. Use `Enter` or `Space` to toggle it, and `Tab` to move between triggers.

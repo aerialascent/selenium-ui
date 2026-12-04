@@ -1,0 +1,55 @@
+<Preview name="avatar/basic" />
+
+## Usage
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "selenium-ui"
+
+<Avatar>
+  <AvatarImage src="/user.png" alt="Ada Lovelace" />
+  <AvatarFallback>AL</AvatarFallback>
+</Avatar>
+```
+
+## Examples
+
+### Sizes
+
+<Preview name="avatar/sizes" />
+
+### Fallback
+
+The fallback shows while the image loads, fails, or is missing. Text is uppercased.
+
+<Preview name="avatar/fallback" />
+
+### Group
+
+`AvatarGroup` overlaps avatars and outlines each in the page background color.
+
+<Preview name="avatar/group" />
+
+## API Reference
+
+<PropsTable title="Avatar" from={{ label: "Avatar.Root", href: "https://base-ui.com/react/components/avatar#root" }} rows={[
+  { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Diameter of 32, 40 or 56 pixels." },
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+<PropsTable title="AvatarImage" from={{ label: "Avatar.Image", href: "https://base-ui.com/react/components/avatar#image" }} rows={[
+  { name: "className", type: "string", description: "Merged with the default classes. Fills the avatar with `object-cover`." },
+]} />
+
+<PropsTable title="AvatarFallback" from={{ label: "Avatar.Fallback", href: "https://base-ui.com/react/components/avatar#fallback" }} rows={[
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+<PropsTable title="AvatarGroup" rows={[
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+Accepts every attribute of a `div`. Only direct `Avatar` children get the outline.
+
+## Accessibility
+
+Give `AvatarImage` a meaningful `alt`, or an empty one when the fallback or nearby text already names the person.

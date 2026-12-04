@@ -1,0 +1,37 @@
+<Preview name="badge/basic" />
+
+## Usage
+
+```tsx
+import { Badge } from "selenium-ui"
+
+<Badge color="success" variant="soft">Active</Badge>
+```
+
+## Examples
+
+### Variants
+
+<Preview name="badge/variants" />
+
+### Colors
+
+Every `ThemeColor` in every variant.
+
+<Preview name="badge/colors" />
+
+### With icon
+
+Child SVGs are sized to 14px.
+
+<Preview name="badge/icon" />
+
+## API Reference
+
+<PropsTable title="Badge" rows={[
+  { name: "color", type: "ThemeColor", default: '"default"', description: "Color of the badge." },
+  { name: "variant", type: '"soft" | "solid" | "outline"', default: '"soft"', description: "Tinted, filled or outlined." },
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+Renders a `span` and accepts its attributes.

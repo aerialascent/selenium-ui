@@ -1,0 +1,86 @@
+<Preview name="breadcrumb/basic" />
+
+## Usage
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "selenium-ui"
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Current</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+## Examples
+
+### Custom separator
+
+Pass children to `BreadcrumbSeparator` to replace the chevron.
+
+<Preview name="breadcrumb/separator" />
+
+### Collapsed
+
+Use `BreadcrumbEllipsis` in place of hidden levels.
+
+<Preview name="breadcrumb/ellipsis" />
+
+### With icon
+
+An icon-only link needs an `aria-label`.
+
+<Preview name="breadcrumb/icon" />
+
+## API Reference
+
+Every part takes `className`, merged with its default classes, and forwards a ref to its element.
+
+<PropsTable title="Breadcrumb" rows={[
+  { name: "aria-label", type: "string", default: '"Breadcrumb"', description: "Label of the navigation landmark." },
+]} />
+
+Renders a `nav`.
+
+### BreadcrumbList
+
+Renders an `ol`.
+
+### BreadcrumbItem
+
+Renders an `li`.
+
+### BreadcrumbLink
+
+Renders an `a`.
+
+### BreadcrumbPage
+
+Renders a `span` with `aria-current="page"`.
+
+<PropsTable title="BreadcrumbSeparator" rows={[
+  { name: "children", type: "ReactNode", default: "<IconChevronRight />", description: "Custom separator." },
+]} />
+
+Renders an `li`.
+
+<PropsTable title="BreadcrumbEllipsis" rows={[]} />
+
+Renders a decorative `span` with the ellipsis icon and a screen-reader-only "More" label.
+
+## Accessibility
+
+The root is a `nav` landmark labelled "Breadcrumb", and the current page is marked with `aria-current="page"`.

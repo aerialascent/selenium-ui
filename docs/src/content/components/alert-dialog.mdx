@@ -1,0 +1,91 @@
+<Preview name="alert-dialog/basic" />
+
+## Usage
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from "selenium-ui"
+
+<AlertDialog>
+  <AlertDialogTrigger render={<Button />}>Open</AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogTitle>Title</AlertDialogTitle>
+    <AlertDialogDescription>Description</AlertDialogDescription>
+    <AlertDialogFooter>
+      <AlertDialogCancel render={<Button transparent />}>Cancel</AlertDialogCancel>
+      <AlertDialogAction render={<Button primary />}>Confirm</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+<Callout title="Alert Dialog vs Dialog">
+An alert dialog can't be dismissed by clicking outside it, so the user must choose one of its actions. Use [Dialog](/docs/components/dialog) for everything else.
+</Callout>
+
+## Examples
+
+### Destructive action
+
+Color the trigger and the confirm button `danger`.
+
+<Preview name="alert-dialog/danger" />
+
+### Controlled
+
+Drive `open` yourself, and run code when the action is chosen.
+
+<Preview name="alert-dialog/controlled" />
+
+## API Reference
+
+### AlertDialog
+
+Accepts every prop of Base UI’s [AlertDialog.Root](https://base-ui.com/react/components/alert-dialog#root).
+
+### AlertDialogTrigger
+
+Accepts every prop of Base UI’s [AlertDialog.Trigger](https://base-ui.com/react/components/alert-dialog#trigger).
+
+<PropsTable title="AlertDialogContent" from={{ label: "AlertDialog.Popup", href: "https://base-ui.com/react/components/alert-dialog#popup" }} rows={[
+  { name: "className", type: "string", description: "Merged with the default classes. The portal and backdrop are rendered for you." },
+]} />
+
+<PropsTable title="AlertDialogTitle" from={{ label: "AlertDialog.Title", href: "https://base-ui.com/react/components/alert-dialog#title" }} rows={[
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+<PropsTable title="AlertDialogDescription" from={{ label: "AlertDialog.Description", href: "https://base-ui.com/react/components/alert-dialog#description" }} rows={[
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+<PropsTable title="AlertDialogFooter" rows={[
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+A right-aligned row for the actions, shared with `DialogFooter`. Accepts every attribute of a `div`.
+
+### AlertDialogCancel
+
+Accepts every prop of Base UI’s [AlertDialog.Close](https://base-ui.com/react/components/alert-dialog#close).
+
+Closes the dialog without acting. Use `render={<Button transparent />}` to style it.
+
+### AlertDialogAction
+
+Accepts every prop of Base UI’s [AlertDialog.Close](https://base-ui.com/react/components/alert-dialog#close).
+
+Confirms the decision and closes the dialog. Put your logic in `onClick`. Use `render={<Button primary />}` to style it.
+
+## Accessibility
+
+Focus is trapped inside the dialog and returned to the trigger on close. `Escape` closes it. The title and description label the dialog.

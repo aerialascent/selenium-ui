@@ -1,0 +1,59 @@
+<Preview name="alert/basic" />
+
+## Usage
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "selenium-ui"
+
+<Alert color="warning">
+  <AlertTitle>Heads up</AlertTitle>
+  <AlertDescription>Something needs your attention.</AlertDescription>
+</Alert>
+```
+
+## Examples
+
+### Colors
+
+`color` sets the tint and picks a matching icon.
+
+<Preview name="alert/colors" />
+
+### Custom icon
+
+Pass any node to `icon`, or `false` to remove it.
+
+<Preview name="alert/icon" />
+
+### Title only
+
+The title and description are both optional.
+
+<Preview name="alert/title-only" />
+
+## API Reference
+
+<PropsTable title="Alert" rows={[
+  { name: "color", type: "ThemeColor", default: '"default"', description: "Tint and default icon." },
+  { name: "icon", type: "ReactNode | false", description: "Custom icon, or `false` to hide it. Defaults to an icon matching `color`." },
+  { name: "role", type: "string", default: '"alert" for danger and warning, otherwise "status"', description: "ARIA role of the container." },
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+Also accepts every attribute of a `div`.
+
+<PropsTable title="AlertTitle" rows={[
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+Renders an `h4` and accepts its attributes.
+
+<PropsTable title="AlertDescription" rows={[
+  { name: "className", type: "string", description: "Merged with the default classes." },
+]} />
+
+Renders a `p` and accepts its attributes.
+
+## Accessibility
+
+Danger and warning alerts use `role="alert"`, which screen readers announce immediately. Other colors use `role="status"`. Override with the `role` prop.
