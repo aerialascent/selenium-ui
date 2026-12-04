@@ -1,0 +1,78 @@
+Ready-made color themes. Each preset is a block of plain CSS variables: pick one, paste it into your global stylesheet, and every component picks it up.
+
+## Using a preset
+
+<Steps>
+
+### Import the library styles
+
+```css
+@import "tailwindcss";
+@import "selenium-ui/styles.css";
+```
+
+### Paste a preset below the import
+
+The preset must come after `selenium-ui/styles.css` so it overrides the defaults. The color presets (red, blue, green, yellow and purple) follow the system light or dark setting, and switch to the right palette on their own. You can still force a mode with `data-theme`, as described in [Theming](/docs/theming#light-and-dark-mode).
+
+### Adjust to taste
+
+Every value is a normal CSS variable, so change any of them. Text on accent, danger, success and warning fills is recomputed for contrast, so a new accent color stays legible without extra work. See [Theming](/docs/theming) for the full list of variables.
+
+</Steps>
+
+## Red
+
+Danger is a deeper berry here, so error states stay distinguishable from the red accent.
+
+<PresetPreview id="red" />
+
+## Blue
+
+The library default. Paste it only if you want the values spelled out, for example as a starting point to edit.
+
+<PresetPreview id="blue" />
+
+## Green
+
+Success is a teal, so it reads differently from the green accent.
+
+<PresetPreview id="green" />
+
+## Yellow
+
+Warning is orange here, to stay apart from the accent. In light mode the accent is a deep gold, because a bright yellow cannot reach readable contrast on a light page; dark mode uses the bright yellow.
+
+<PresetPreview id="yellow" />
+
+## Purple
+
+<PresetPreview id="purple" />
+
+## White
+
+A neutral, light-only theme: a white page with a near-black accent. It does not follow the system setting, so also pin the root element to light:
+
+```html
+<html data-theme="light">
+```
+
+<PresetPreview id="white" />
+
+## Black
+
+A neutral, dark-only theme: a black page with a near-white accent. Pin the root element to dark:
+
+```html
+<html data-theme="dark">
+```
+
+<PresetPreview id="black" />
+
+<Callout title="About contrast" color="primary">
+In the color presets, text on the accent fill and on the danger, success and warning fills clears 4.5:1 in both modes, and the light-mode status colors are slightly deeper than the library defaults to get there. Each preset also sets `--selenium-surface` a step off the page background, so cards and popups lift off the page instead of blending in.
+</Callout>
+
+<Callout title="Why data-theme for white and black?">
+Some values, such as how strongly the accent tints surfaces, change between light and dark and are set by the library on the root element. `data-theme` selects the matching set, so the single-mode presets look right even when the system prefers the opposite.
+</Callout>
