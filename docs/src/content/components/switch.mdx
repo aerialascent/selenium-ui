@@ -1,0 +1,55 @@
+<Preview name="switch/basic" />
+
+## Usage
+
+```tsx
+import { Switch } from "selenium-ui"
+
+<Switch defaultChecked>Airplane mode</Switch>
+```
+
+## Examples
+
+### States
+
+Uncontrolled with `defaultChecked`, plus disabled variants.
+
+<Preview name="switch/states" />
+
+### Controlled
+
+Use `checked` and `onCheckedChange`.
+
+<Preview name="switch/controlled" />
+
+### Colors
+
+`color` sets the track color when checked.
+
+<Preview name="switch/colors" />
+
+### Without a visible label
+
+Without children, provide `aria-label` or `aria-labelledby`.
+
+<Preview name="switch/no-label" />
+
+### Form
+
+Give the switch a `name` and `value` to submit it with a form.
+
+<Preview name="switch/form" />
+
+## API Reference
+
+<PropsTable title="Switch" from={{ label: "Switch.Root", href: "https://base-ui.com/react/components/switch#root" }} rows={[
+  { name: "color", type: "ThemeColor", default: '"primary"', description: "Track color when checked. Falls back to the color of an enclosing group (for example a CheckboxGroup)." },
+  { name: "children", type: "ReactNode", description: "Label rendered beside the switch. Required unless `aria-label` or `aria-labelledby` is set." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string", description: "Class for the outer label element." },
+  { name: "controlClassName", type: "string | (state) => string", description: "Class for the switch control itself." },
+]} />
+
+## Accessibility
+
+The switch is a Base UI `role="switch"` control wrapped in a `label`, so clicking the label toggles it. Press `Space` to toggle when focused.

@@ -1,0 +1,63 @@
+<Preview name="tabs/basic" />
+
+## Usage
+
+```tsx
+import { Tabs, TabsList, TabsPanel, TabsTab } from "selenium-ui"
+
+<Tabs defaultValue="account">
+  <TabsList>
+    <TabsTab value="account">Account</TabsTab>
+    <TabsTab value="security">Security</TabsTab>
+  </TabsList>
+  <TabsPanel value="account">…</TabsPanel>
+  <TabsPanel value="security">…</TabsPanel>
+</Tabs>
+```
+
+## Examples
+
+### Controlled
+
+Use `value` and `onValueChange`.
+
+<Preview name="tabs/controlled" />
+
+### Vertical
+
+Set `orientation="vertical"` on `Tabs`.
+
+<Preview name="tabs/vertical" />
+
+### Disabled tab
+
+<Preview name="tabs/disabled" />
+
+### Focus ring color
+
+`ringColor` on `Tabs` recolors the focus rings of its descendants.
+
+<Preview name="tabs/ring-color" />
+
+## API Reference
+
+<PropsTable title="Tabs" from={{ label: "Tabs.Root", href: "https://base-ui.com/react/components/tabs#root" }} rows={[
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string | (state) => string", description: "Merged with the default layout classes." },
+]} />
+
+<PropsTable title="TabsList" from={{ label: "Tabs.List", href: "https://base-ui.com/react/components/tabs#list" }} rows={[
+  { name: "className", type: "string | (state) => string", description: "Merged with the default pill styling. A sliding indicator is rendered automatically." },
+]} />
+
+<PropsTable title="TabsTab" from={{ label: "Tabs.Tab", href: "https://base-ui.com/react/components/tabs#tab" }} rows={[
+  { name: "className", type: "string | (state) => string", description: "Merged with the default tab styling." },
+]} />
+
+<PropsTable title="TabsPanel" from={{ label: "Tabs.Panel", href: "https://base-ui.com/react/components/tabs#panel" }} rows={[
+  { name: "className", type: "string | (state) => string", description: "Merged with the default panel padding." },
+]} />
+
+## Accessibility
+
+Follows the WAI-ARIA tabs pattern. Arrow keys move between tabs, and `Home` and `End` jump to the first and last.

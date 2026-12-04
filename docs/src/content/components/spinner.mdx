@@ -1,0 +1,42 @@
+<Preview name="spinner/basic" />
+
+## Usage
+
+```tsx
+import { Spinner } from "selenium-ui"
+
+<Spinner />
+```
+
+## Examples
+
+### Sizes
+
+Set `size` in pixels. The default is `24`.
+
+<Preview name="spinner/sizes" />
+
+### Color
+
+The spinner draws with `currentColor`, so set a text color on it or on a parent.
+
+<Preview name="spinner/color" />
+
+### In a button
+
+Pair a small spinner with a disabled button to show progress.
+
+<Preview name="spinner/in-button" />
+
+## API Reference
+
+<PropsTable title="Spinner" rows={[
+  { name: "size", type: "number", default: "24", description: "Width and height of the icon, in pixels." },
+  { name: "className", type: "string", description: "Class for the wrapping div." },
+]} />
+
+Other props are passed to the wrapping `div`; `children` is not accepted.
+
+## Accessibility
+
+The spinner has no role or label. Add `role="status"` and an `aria-label` for standalone use, or `aria-hidden="true"` when adjacent text already describes the state. The animation is disabled when the user prefers reduced motion.

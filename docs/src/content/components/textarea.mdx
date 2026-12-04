@@ -1,0 +1,50 @@
+<Preview name="textarea/basic" />
+
+## Usage
+
+```tsx
+import { Textarea } from "selenium-ui"
+
+<Textarea placeholder="Write a message…" aria-label="Message" />
+```
+
+Textarea has no visible label of its own: give it an `aria-label` or `aria-labelledby`.
+
+## Examples
+
+### Small
+
+<Preview name="textarea/small" />
+
+### Autosize
+
+`autosize` grows the field with its content using CSS `field-sizing` and disables manual resizing.
+
+<Preview name="textarea/autosize" />
+
+### Controlled
+
+<Preview name="textarea/controlled" />
+
+### Disabled
+
+<Preview name="textarea/disabled" />
+
+### Fixed width
+
+`width` sets an explicit width on the field.
+
+<Preview name="textarea/width" />
+
+## API Reference
+
+<PropsTable title="Textarea" rows={[
+  { name: "small", type: "boolean", default: "false", description: "Use the compact size." },
+  { name: "autosize", type: "boolean", default: "false", description: "Grow with content and disable the resize handle." },
+  { name: "width", type: "string", description: "CSS width applied to the field." },
+  { name: "rows", type: "number", default: "3", description: "Visible rows." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string", description: "Class for the outer label element." },
+]} />
+
+All other native `textarea` props (`value`, `defaultValue`, `disabled`, `placeholder`, …) are supported. The control is built on Base UI’s Input, so it takes part in a surrounding Field.
