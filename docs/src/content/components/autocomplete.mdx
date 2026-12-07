@@ -1,0 +1,87 @@
+<Preview name="autocomplete/basic" height="h-[320px]" start />
+
+## Usage
+
+```tsx
+import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from "selenium-ui"
+
+const tags = ["react", "typescript", "tailwind"]
+
+<Autocomplete items={tags}>
+  <AutocompleteInput aria-label="Tag" placeholder="Search tags" />
+  <AutocompleteContent>
+    <AutocompleteEmpty>No tags found.</AutocompleteEmpty>
+    <AutocompleteList>
+      {(tag: string) => (
+        <AutocompleteItem key={tag} value={tag}>
+          {tag}
+        </AutocompleteItem>
+      )}
+    </AutocompleteList>
+  </AutocompleteContent>
+</Autocomplete>
+```
+
+Pass `items` to `Autocomplete` and render them with a function child of `AutocompleteList`; the list filters as the user types.
+
+<Callout title="Autocomplete or Combobox?">
+Autocomplete suggests values but keeps whatever the user typed, so the input value is free text. [Combobox](/docs/components/combobox) selects one value from a fixed set of options.
+</Callout>
+
+## Examples
+
+### Controlled value and buttons
+
+`value` and `onValueChange` track the text in the input. `showClear` adds a clear button and `showTrigger` adds a button that opens the list.
+
+<Preview name="autocomplete/controls" height="h-[340px]" start />
+
+### Groups
+
+Use `AutocompleteGroup`, `AutocompleteLabel` and `AutocompleteCollection` for grouped items. Items are an array of `{ value, items }`.
+
+<Preview name="autocomplete/groups" height="h-[360px]" start />
+
+## API Reference
+
+<PropsTable title="Autocomplete" from={{ label: "Autocomplete.Root", href: "https://base-ui.com/react/components/autocomplete#root" }} rows={[
+  { name: "items", type: "T[] | { value: string; items: T[] }[]", description: "The options to filter and show." },
+  { name: "value", type: "string", description: "Controlled input text." },
+  { name: "defaultValue", type: "string", description: "Initial input text when uncontrolled." },
+  { name: "onValueChange", type: "(value: string, details) => void", description: "Called when the input text changes." },
+  { name: "mode", type: '"list" | "both" | "inline" | "none"', default: '"list"', description: "Whether the list filters, and whether the first match is also written into the input." },
+  { name: "filter", type: "(item, query) => boolean", description: "Custom filter function." },
+  { name: "autoHighlight", type: "boolean | \"always\"", default: "false", description: "Highlight the first match automatically." },
+]} />
+
+<PropsTable title="AutocompleteInput" from={{ label: "Autocomplete.Input", href: "https://base-ui.com/react/components/autocomplete#input" }} rows={[
+  { name: "small", type: "boolean", default: "false", description: "A smaller field." },
+  { name: "width", type: "string", description: "CSS width of the field." },
+  { name: "showClear", type: "boolean", default: "false", description: "Show a clear button." },
+  { name: "showTrigger", type: "boolean", default: "false", description: "Show a button that opens the list." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string", description: "Merged onto the field box." },
+]} />
+
+<PropsTable title="AutocompleteContent" from={{ label: "Autocomplete.Popup", href: "https://base-ui.com/react/components/autocomplete#popup" }} rows={[
+  { name: "side", type: '"top" | "right" | "bottom" | "left"', description: "Which side of the input to place the list on." },
+  { name: "align", type: '"start" | "center" | "end"', description: "Alignment against the input." },
+  { name: "sideOffset", type: "number", default: "6", description: "Distance from the input in pixels." },
+  { name: "alignOffset", type: "number", description: "Offset along the alignment axis in pixels." },
+  { name: "collisionPadding", type: "number | Padding", description: "Minimum distance to keep from viewport edges." },
+  { name: "anchor", type: "Element | RefObject | VirtualElement | (() => Element)", description: "Element to position against instead of the input." },
+  { name: "className", type: "string", description: "Merged onto the popup." },
+]} />
+
+`AutocompleteList`, `AutocompleteItem`, `AutocompleteEmpty`, `AutocompleteGroup`, `AutocompleteLabel`, `AutocompleteCollection` and `AutocompleteSeparator` forward their props to the matching [Base UI Autocomplete](https://base-ui.com/react/components/autocomplete) parts.
+
+## Accessibility
+
+Typing opens the list, Down and Up move the highlight, Enter picks the highlighted item and Escape closes the list. The input needs a label: pass `aria-label`, or wrap it in a [Field](/docs/components/field).

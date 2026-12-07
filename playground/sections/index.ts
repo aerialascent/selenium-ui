@@ -6,6 +6,7 @@ import { ContextMenuSection } from "./context-menu"
 import { HoverCardSection } from "./hover-card"
 import { InputOTPSection } from "./input-otp"
 import { MenubarSection } from "./menubar"
+import { AutocompleteSection } from "./autocomplete"
 import { AvatarSection } from "./avatar"
 import { BadgeSection } from "./badge"
 import { BreadcrumbSection } from "./breadcrumb"
@@ -83,6 +84,7 @@ export const sections: readonly SectionEntry[] = [
   { id: "dropdown", title: "Dropdown", group: "Inputs", component: DropdownSection },
   { id: "select", title: "Select", group: "Inputs", component: SelectSection },
   { id: "combobox", title: "Combobox", group: "Inputs", component: ComboboxSection },
+  { id: "autocomplete", title: "Autocomplete", group: "Inputs", component: AutocompleteSection },
   { id: "input-otp", title: "InputOTP", group: "Inputs", component: InputOTPSection },
   { id: "field", title: "Field", group: "Inputs", component: FieldSection },
   { id: "alert", title: "Alert", group: "Feedback", component: AlertSection },

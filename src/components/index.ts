@@ -377,3 +377,23 @@ export {
   type SidebarProviderProps,
   type SidebarTriggerProps,
 } from "./sidebar"
+export {
+  Autocomplete,
+  AutocompleteCollection,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteGroup,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteLabel,
+  AutocompleteList,
+  AutocompleteSeparator,
+  type AutocompleteContentProps,
+  type AutocompleteEmptyProps,
+  type AutocompleteGroupProps,
+  type AutocompleteInputProps,
+  type AutocompleteItemProps,
+  type AutocompleteLabelProps,
+  type AutocompleteListProps,
+  type AutocompleteSeparatorProps,
+} from "./autocomplete"

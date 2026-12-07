@@ -37,6 +37,7 @@ export const docs: readonly DocEntry[] = [
   component("accordion", "Accordion", "A stack of headings that each reveal a panel of content.", "accordion"),
   component("alert", "Alert", "A callout that displays a short, important message."),
   component("alert-dialog", "Alert Dialog", "A modal that interrupts the user and requires a response.", "alert-dialog"),
+  component("autocomplete", "Autocomplete", "A text input that suggests values as you type.", "autocomplete"),
   component("avatar", "Avatar", "An image that represents a user, with a fallback.", "avatar"),
   component("badge", "Badge", "A small label for status, counts or categories."),
   component("breadcrumb", "Breadcrumb", "The path to the current page within a hierarchy."),
