@@ -59,6 +59,7 @@ export const docs: readonly DocEntry[] = [
   component("input-otp", "Input OTP", "A segmented input for one-time codes."),
   component("link", "Link", "An anchor with external-link handling, plus button styling."),
   component("menubar", "Menubar", "A horizontal bar of menus, like a desktop app.", "menubar"),
+  component("navigation-menu", "Navigation Menu", "A bar of links and triggers that open shared, animated panels.", "navigation-menu"),
   component("number-field", "Number Field", "A numeric input with steppers and scrubbing.", "number-field"),
   component("pagination", "Pagination", "Navigation between pages of content."),
   component("popover", "Popover", "A floating panel anchored to a trigger.", "popover"),

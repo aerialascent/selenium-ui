@@ -1,0 +1,78 @@
+<Preview name="navigation-menu/basic" height="h-[360px]" start />
+
+## Usage
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "selenium-ui"
+
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="/button">Button</NavigationMenuLink>
+        <NavigationMenuLink href="/dialog">Dialog</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink bar href="/docs">Docs</NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+`NavigationMenu` also renders the floating panel. One panel is shared by all items, and it resizes and slides as the pointer or keyboard moves between triggers, so there is no viewport to set up.
+
+## Examples
+
+### Top-level links
+
+`bar` styles a `NavigationMenuLink` like a trigger, for items with no panel. `active` marks the current page.
+
+<Preview name="navigation-menu/active" start />
+
+### Client-side routing
+
+Render your router's link with the `render` prop, so the menu keeps its styling and behavior:
+
+```tsx
+<NavigationMenuLink render={<Link to="/docs" />}>Docs</NavigationMenuLink>
+```
+
+## API Reference
+
+<PropsTable title="NavigationMenu" from={{ label: "NavigationMenu.Root", href: "https://base-ui.com/react/components/navigation-menu#root" }} rows={[
+  { name: "sideOffset", type: "number", default: "8", description: "Distance between the bar and the panel in pixels." },
+  { name: "align", type: '"start" | "center" | "end"', default: '"center"', description: "Alignment of the panel against the active trigger." },
+  { name: "popupClassName", type: "string", description: "Merged onto the floating panel." },
+  { name: "defaultValue", type: "string | null", description: "Initially open item value." },
+  { name: "value", type: "string | null", description: "Controlled open item value." },
+  { name: "onValueChange", type: "(value, details) => void", description: "Called when the open item changes." },
+  { name: "delay", type: "number", default: "50", description: "Milliseconds to wait before opening on hover." },
+  { name: "closeDelay", type: "number", default: "50", description: "Milliseconds to wait before closing." },
+  { name: "className", type: "string", description: "Merged onto the root element." },
+]} />
+
+<PropsTable title="NavigationMenuItem" from={{ label: "NavigationMenu.Item", href: "https://base-ui.com/react/components/navigation-menu#item" }} rows={[
+  { name: "value", type: "string", description: "Identifies the item for a controlled menu." },
+]} />
+
+<PropsTable title="NavigationMenuLink" from={{ label: "NavigationMenu.Link", href: "https://base-ui.com/react/components/navigation-menu#link" }} rows={[
+  { name: "bar", type: "boolean", default: "false", description: "Style as a top-level item of the bar." },
+  { name: "active", type: "boolean", default: "false", description: "Mark the link as the current page." },
+  { name: "closeOnClick", type: "boolean", default: "true", description: "Close the panel when the link is clicked." },
+  { name: "className", type: "string", description: "Merged onto the link." },
+]} />
+
+`NavigationMenuList`, `NavigationMenuTrigger` and `NavigationMenuContent` forward their props to the matching [Base UI Navigation Menu](https://base-ui.com/react/components/navigation-menu) parts. `NavigationMenuContent` takes `keepMounted` to keep a closed panel in the DOM.
+
+## Accessibility
+
+Left and Right arrows move between triggers, Down or Enter opens a panel and Escape closes it. The root renders a `<nav>`, so give it an `aria-label` when a page has more than one.

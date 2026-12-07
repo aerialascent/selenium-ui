@@ -7,6 +7,7 @@ import { HoverCardSection } from "./hover-card"
 import { InputOTPSection } from "./input-otp"
 import { MenubarSection } from "./menubar"
 import { AutocompleteSection } from "./autocomplete"
+import { NavigationMenuSection } from "./navigation-menu"
 import { ToolbarSection } from "./toolbar"
 import { AvatarSection } from "./avatar"
 import { BadgeSection } from "./badge"
@@ -110,6 +111,7 @@ export const sections: readonly SectionEntry[] = [
   { id: "breadcrumb", title: "Breadcrumb", group: "Navigation", component: BreadcrumbSection },
   { id: "sidebar", title: "Sidebar", group: "Navigation", component: SidebarSection },
   { id: "menubar", title: "Menubar", group: "Navigation", component: MenubarSection },
+  { id: "navigation-menu", title: "NavigationMenu", group: "Navigation", component: NavigationMenuSection },
   { id: "toolbar", title: "Toolbar", group: "Actions", component: ToolbarSection },
   { id: "pagination", title: "Pagination", group: "Navigation", component: PaginationSection },
   { id: "tabs", title: "Tabs", group: "Navigation", component: TabsSection },
