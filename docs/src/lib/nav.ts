@@ -79,6 +79,7 @@ export const docs: readonly DocEntry[] = [
   component("toast", "Toast", "A brief, non-blocking notification.", "toast"),
   component("toggle", "Toggle", "A two-state button.", "toggle"),
   component("toggle-button", "Toggle Button", "A pressable button, plus ToggleButtonGroup.", "toggle-group"),
+  component("toolbar", "Toolbar", "A row of buttons, toggles and inputs with shared arrow-key navigation.", "toolbar"),
   component("tooltip", "Tooltip", "A hint shown on hover or focus.", "tooltip"),
 ]
 

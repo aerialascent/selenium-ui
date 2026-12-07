@@ -1,0 +1,59 @@
+<Preview name="toolbar/basic" start />
+
+## Usage
+
+```tsx
+import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarToggle } from "selenium-ui"
+
+<Toolbar aria-label="Text formatting">
+  <ToolbarGroup>
+    <ToolbarToggle aria-label="Bold">B</ToolbarToggle>
+    <ToolbarToggle aria-label="Italic">I</ToolbarToggle>
+  </ToolbarGroup>
+  <ToolbarSeparator />
+  <ToolbarButton>Insert</ToolbarButton>
+</Toolbar>
+```
+
+The whole toolbar is a single tab stop. Left and Right arrows move between items (Up and Down when vertical) and wrap at the ends.
+
+## Examples
+
+### Vertical
+
+<Preview name="toolbar/vertical" start />
+
+### With an input
+
+`ToolbarInput` joins the arrow-key order like the buttons do.
+
+<Preview name="toolbar/input" start />
+
+## API Reference
+
+<PropsTable title="Toolbar" from={{ label: "Toolbar.Root", href: "https://base-ui.com/react/components/toolbar#root" }} rows={[
+  { name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Layout and arrow-key direction." },
+  { name: "disabled", type: "boolean", default: "false", description: "Disable every item." },
+  { name: "loopFocus", type: "boolean", default: "true", description: "Wrap focus from the last item to the first." },
+  { name: "ringColor", type: "ThemeColor", default: '"primary"', description: "Color of the keyboard focus ring." },
+  { name: "className", type: "string", description: "Merged onto the bar." },
+]} />
+
+<PropsTable title="ToolbarButton" from={{ label: "Toolbar.Button", href: "https://base-ui.com/react/components/toolbar#button" }} rows={[
+  { name: "disabled", type: "boolean", default: "false", description: "Disable the button." },
+  { name: "focusableWhenDisabled", type: "boolean", default: "true", description: "Keep a disabled button in the arrow-key order." },
+  { name: "className", type: "string", description: "Merged onto the button." },
+]} />
+
+<PropsTable title="ToolbarToggle" from={{ label: "Toggle", href: "https://base-ui.com/react/components/toggle" }} rows={[
+  { name: "pressed", type: "boolean", description: "Controlled pressed state." },
+  { name: "defaultPressed", type: "boolean", default: "false", description: "Initial pressed state." },
+  { name: "onPressedChange", type: "(pressed: boolean) => void", description: "Called when the pressed state changes." },
+  { name: "disabled", type: "boolean", default: "false", description: "Disable the toggle. Disabled toggles are skipped by arrow-key navigation." },
+]} />
+
+`ToolbarGroup`, `ToolbarSeparator`, `ToolbarLink` and `ToolbarInput` forward their props to the matching [Base UI Toolbar](https://base-ui.com/react/components/toolbar) parts. A separator is drawn perpendicular to the toolbar's orientation.
+
+## Accessibility
+
+Give the toolbar an `aria-label` so screen readers can name it. Icon-only items need their own `aria-label`.
